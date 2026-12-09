@@ -1,5 +1,5 @@
 +++
-title = "配一套会分工、能验收的 OpenCode 工作流"
+title = "配好 OpenCode，让四个代理分工改代码"
 date = 2026-12-09
 updated = 2026-12-09
 description = "从安装到接入 Zed，配出便宜主代理加三个子代理的分工流程，让改代码的活有人干、有人验。"
@@ -28,6 +28,8 @@ heti = true
 
 一个人用 AI 写代码，最容易掉进三个坑。贵的模型从头干到尾，钱烧得心疼。便宜的模型省钱，改文件改到一半就跑偏，你还得自己收拾。让它检查自己，它永远说改好了。
 
+这篇给会敲命令行、有模型账号、但还没在 OpenCode 里配过多代理的人。用过 Claude Code 之类的会更顺手，没用过也不影响。
+
 这篇讲怎么在 OpenCode 里解决这三个坑。装好之后配一个便宜的主代理，再配三个干活的子代理，一个负责改，一个负责难活，一个专门验收。跑通一次完整的「拆活、实现、验收」之后，再把编辑器接进来。
 
 照着走完，你的 `~/.config/opencode/` 大概长这样。
@@ -52,7 +54,7 @@ quick-impl  已改，生成 20 条 entry，构建通过
 reviewer    diff 只碰了这一个模板，通过
 ```
 
-## 安装并登录 OpenCode
+## 安装 OpenCode
 
 要求只有两个，一个类 Unix 的终端，和一个能用的模型账号。
 
@@ -92,7 +94,11 @@ opencode --version
 opencode v2.5.0
 ```
 
-然后登录你的模型提供方。这一步是交互的，跟着提示选就行。
+## 登录模型提供方
+
+装完还不能用，得先有模型。
+
+这一步是交互的，跟着提示选就行，key 会存进单独的凭据库，不会写进配置文件。
 
 ```bash
 opencode auth login
@@ -112,7 +118,7 @@ opencode/big-pickle
 
 ## 写一份能用的全局配置
 
-配置文件放全局，所有项目共用。路径是 `~/.config/opencode/opencode.jsonc`。文件不存在就新建一个。
+配置文件放全局，所有项目共用。这么放是因为这套代理每个项目都要用，个别仓库要特殊规则，再在项目里放一份 `.opencode/opencode.jsonc` 覆盖它就行。路径是 `~/.config/opencode/opencode.jsonc`。文件不存在就新建一个。
 
 ```jsonc
 // ~/.config/opencode/opencode.jsonc
@@ -175,7 +181,7 @@ EOF
 
 ## 创建三个子代理
 
-子代理用 `mode: subagent`，它们不会出现在主菜单，只能被主代理调用。下面这段脚本单独跑也没问题，三个变量记得换成你自己的。
+子代理用 `mode: subagent`，它们不会出现在主菜单，只能被主代理调用。少一层菜单，也少一次手滑选错的机会。下面这段脚本单独跑也没问题，三个变量记得换成你自己的。
 
 ```bash
 set -euo pipefail
@@ -229,7 +235,7 @@ permissions:
 EOF
 ```
 
-`reviewer` 的权限是关键。`edit` 全部拒绝，保证它动不了代码。`shell` 放开，它才有办法跑测试、看 diff。
+`reviewer` 的权限是关键。`edit` 全部拒绝，保证它动不了代码。`shell` 放开，它才有办法跑测试、看 diff。让人一边改一边验，等于既当选手又当裁判，说话就没分量了。
 
 模型怎么分配，我的原则很简单。便宜的写，贵的看。写错了重写一遍成本很低，漏了问题修起来的成本很高。
 
@@ -396,28 +402,16 @@ opencode stats --cost
 - [权限](https://opencode.ai/docs/permissions/)
 - [ACP](https://opencode.ai/docs/cli/acp/)
 
-## 去这些地方找技能
+## 接下来可以做什么
 
-配好代理之后，你很快会想加技能。自己写不难，`SKILL.md` 就是一份带 frontmatter 的 markdown，放到 `~/.config/opencode/skills/<名字>/SKILL.md` 就能用。想抄现成的，有两个站可以去。
+配完之后，这套东西还能往三个方向长。
 
-[SkillsMP](https://skillsmp.com) 是个聚合目录，首页说收录了约四百五十万条开源技能，来自 GitHub，支持按分类、职业筛选，也提供搜索 API 和 MCP 服务。缺点是它只负责找，没有一键安装，挑好之后自己把文件夹拷进 `~/.config/opencode/skills/`。
+写一个自己的 skill。比如你的项目有一套固定的发布流程，把步骤写进 `~/.config/opencode/skills/release/SKILL.md`，主代理遇到发布相关的活就会自己去读。
 
-[skills-hub.ai](https://skills-hub.ai/opencode-skills) 有 OpenCode 的专门页面，带命令行安装。
+把验收接进 CI。`opencode run --agent reviewer` 可以直接在流水线里跑，配上 `--standalone` 和一个只读的 key，每次 PR 自动过一遍。
 
-```bash
-npx @skills-hub-ai/cli install code-review --target opencode
-```
+加一个查文档的子代理。留一个只读、能联网的 agent，专门去翻官方文档和 GitHub issue，省得主代理自己一边翻网页一边改代码。
 
-这一步要从 npm 拉包。我这边的网络直连 npm 的 tarball 会卡住，得先设一下代理再跑。
-
-```bash
-npx @skills-hub-ai/cli install code-review --target opencode
-```
-
-网络通畅的话，直接跑上面那条就行。
-
-省事，但装完要检查文件落在哪。它页面上写的全局路径是 `~/.opencode/skills/`，OpenCode 官方文档写的是 `~/.config/opencode/skills/`，两边对不上。先 `ls` 一下，不对就手动搬过去。
-
-不管技能从哪来，装之前把 `SKILL.md` 读一遍。那东西会让模型照着做，等于把一份陌生人写的操作手册塞给了它。
+技能去哪找，我另写了一篇，[去哪找现成的 Agent 技能](/posts/agent-skills/)。
 
 这篇的文字读着可能还是有点硬。正常，它毕竟不是人写的。我去改了。
