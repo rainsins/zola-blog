@@ -139,7 +139,7 @@
       {% if page.extra.comment is defined %}{% set show_comment = page.extra.comment %}{% else %}{% set show_comment = section.extra.comment %}{% endif %}
 
       {% if show_comment %}
-      <div id="artalk"></div>
+      {% include "comment.html" %}
       {% endif %}
     </div>
 
@@ -157,5 +157,4 @@
 </script>
 {% endif %}
 
-{% include "comment.html" %}
 {% endblock script %}

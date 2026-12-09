@@ -1,52 +1,6 @@
-{% if page.extra.comment or section.extra.comment %}
-<script
-    src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"
-    integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
-    crossorigin="anonymous"
-></script>
-<script src="{{ get_url(path='vendor/artalk/Artalk.min.js') }}"></script>
-<link rel="stylesheet" href="{{ get_url(path='vendor/artalk/Artalk.min.css') }}">
-
-{% set plugins=page.extra.comment_plugins | default(value=[]) %}
-
-{% if "video" in plugins %}
-<script src="https://fastly.jsdelivr.net/npm/flv.js@1.6.2/dist/flv.min.js"></script>
-<script src="https://gcore.jsdelivr.net/npm/hls.js@1.6.16/dist/hls.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dashjs@5.2.0/dist/legacy/umd/dash.all.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/plyr@3.8.4/dist/plyr.polyfilled.min.js"></script>
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/plyr@3.8.4/dist/plyr.min.css"
-/>
-{% endif %}
-
-{% if "music" in plugins %}
-<script src="https://fastly.jsdelivr.net/gh/rainsins/blog-npm-source@main/npm/artalk-plugin/artalk-plugin-music.js"></script>
-{% endif %}
-
-{% if "video" in plugins %}
-<script src="https://gcore.jsdelivr.net/gh/rainsins/blog-npm-source@main/npm/artalk-plugin/artalk-plugin-video.js"></script>
-{% endif %}
-
-{% if "file" in plugins %}
-<script src="https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/npm/artalk-plugin/artalk-plugin-file.js"></script>
-{% endif %}
-
-{% if "pan" in plugins %}
-<script src="https://cdn.jsdmirror.com/gh/rainsins/blog-npm-source@main/npm/artalk-plugin/artalk-plugin-pan.js"></script>
-{% endif %}
-
+{# Ecoku 的样式和脚本由 comment.html 里的 loader 负责，这里只保留主题自己的小调整 #}
 <style>
-    .atk-main-editor {
-        border: 1.5px solid var(--primary-color);
-        border-radius: 0;
-    }
-    .atk-main-editor > .atk-bottom .atk-send-btn {
-        background: var(--primary-color);
-    }
-    .artalk {
+    .ecoku-shell {
         padding: 0 15px;
     }
 </style>
-
-{% endif %}
