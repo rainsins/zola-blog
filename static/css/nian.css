@@ -1,7 +1,7 @@
 /* ===== 字体 ===== */
 @font-face {
     font-family: "cjpxk";
-    src: url(https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/fonts/FZZJ-CJPXKJW.woff2);
+    src: url(/fonts/FZZJ-CJPXKJW.woff2);
     font-display: swap;
 }
 
@@ -26,7 +26,7 @@
 
 /* ===== 遮罩文字（可点击复制）===== */
 .mask-text {
-    mask-image: url(https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/mask.png);
+    mask-image: url(/img/mask.png);
     border: 2px solid;
     font-style: italic;
     cursor: pointer;
@@ -62,20 +62,20 @@
 }
 
 .item-1 {
-    background-image: url("https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/nian/t6.webp");
+    background-image: url("/img/nian/t6.webp");
 }
 .item-2 {
-    background-image: url("https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/nian/t1.webp");
+    background-image: url("/img/nian/t1.webp");
 }
 .item-3 {
-    background-image: url("https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/nian/t2.webp");
+    background-image: url("/img/nian/t2.webp");
 }
 .item-4 {
-    background-image: url("https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/nian/t3.webp");
+    background-image: url("/img/nian/t3.webp");
 }
 .item-5 {
-    background-image: url("https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/nian/t4.webp");
+    background-image: url("/img/nian/t4.webp");
 }
 .item-6 {
-    background-image: url("https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/nian/t5.webp");
+    background-image: url("/img/nian/t5.webp");
 }

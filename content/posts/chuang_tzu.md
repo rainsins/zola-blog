@@ -25,7 +25,7 @@ text_indent = true
 heti = true
 +++
 
-{{ figure(src="https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/post/tong2.webp", alt="弗里达·卡罗《破碎的脊柱》", caption="《The Broken Column》") }}
+{{ figure(src="/img/post/tong2.webp", alt="弗里达·卡罗《破碎的脊柱》", caption="《The Broken Column》") }}
 
 脸有几颗痣，医生说边缘不太规则，而且还有隆起，激光不好打，切了去，放心些。于是就约了手术。
 

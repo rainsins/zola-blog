@@ -19,7 +19,7 @@ toc = true
 
 甘肃天水，黄土高原上一个小农村，三十多户人家。这里的冬天很长，但四季分明，远山的轮廓在晴天里清晰得像是修剪出来的。
 
-{{ figure(src="https://gcore.jsdelivr.net/gh/rainsins/blog-npm-source@main/img/about.webp", alt="我的社会化的启蒙地", caption="") }}
+{{ figure(src="/img/about.webp", alt="我的社会化的启蒙地", caption="") }}
 
 <!--{{ figure(src="/img/home.webp", alt="我的社会化的启蒙地", caption="我的社会化的初始地") }}-->
 
@@ -79,9 +79,6 @@ toc = true
  - Github： [Rainsin's Github](https://github.com/rainsins/zola-blog)
  - 有问题可以通过邮箱联系我，或者在blogroll中留言，也可以直接在github上给我提issue。
 
-<!--[^1]: [Anthropic economic-index report](https://cdn.jsdelivr.net/gh/rainsins/blog-npm-source@main/doc/Economic-Index.pdf)
-
-[^2]: [中国职业 AI 暴露度图谱](https://saifs-aihub.github.io/ChinaJob/ChinaAIExposure.html)-->
 
 <style>
 /* 默认全灰，加个平滑过渡 */
