@@ -112,11 +112,11 @@
 
 <!-- 1. 依赖库，按需加载 -->
 {% if page.extra.heti or page.extra.charch %}
-<script src="https://gcore.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="{{ get_url(path='vendor/jquery/jquery.min.js') }}"></script>
 {% endif %} {% if page.extra.heti %}
-<link rel="stylesheet" href="//unpkg.com/heti/umd/heti.min.css" />
-<script src="//unpkg.com/heti/umd/heti-addon.min.js"></script>
-<script src="https://gcore.jsdelivr.net/npm/pangu@4.0.7/dist/browser/pangu.min.js"></script>
+<link rel="stylesheet" href="{{ get_url(path='vendor/heti/heti.min.css') }}" />
+<script src="{{ get_url(path='vendor/heti/heti-addon.min.js') }}"></script>
+<script src="{{ get_url(path='vendor/pangu/pangu.min.js') }}"></script>
 <script>
     const _heti = new Heti(".heti-box");
     onDomReady(function () {

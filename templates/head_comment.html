@@ -4,8 +4,8 @@
     integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
     crossorigin="anonymous"
 ></script>
-<script src="https://cdn.jsdelivr.net/npm/artalk@2.9.1/dist/Artalk.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/artalk@2.9.1/dist/Artalk.min.css">
+<script src="{{ get_url(path='vendor/artalk/Artalk.min.js') }}"></script>
+<link rel="stylesheet" href="{{ get_url(path='vendor/artalk/Artalk.min.css') }}">
 
 {% set plugins=page.extra.comment_plugins | default(value=[]) %}
 
