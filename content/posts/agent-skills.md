@@ -24,8 +24,6 @@ guwen = true
 heti = true
 +++
 
-先说清楚，这篇是 AI 写的，写完过了一遍去 AI 味的检查。
-
 代理配好之后，很快会想加技能。自己写不难，`SKILL.md` 就是一份带 frontmatter 的 markdown，放到 `~/.config/opencode/skills/<名字>/SKILL.md` 就能用，写法和 OpenCode 文档里一样。如果只是懒得从零写，有两个站可以抄。
 
 ## SkillsMP
@@ -67,5 +65,3 @@ export HTTPS_PROXY='http://127.0.0.1:7890' && \
 
 - [OpenCode 的技能文档](https://opencode.ai/docs/skills/)，路径和 frontmatter 字段以这里为准
 - 上一篇，[配好 OpenCode，让四个代理分工改代码](/posts/opencode/)，讲怎么把这套代理配起来
-
-这篇的文字读着可能还是有点硬。正常，它毕竟不是人写的。我去改了。
