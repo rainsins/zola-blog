@@ -1,7 +1,7 @@
 /* Ecoku 评论区跟随站点配色，明暗都从 blog 的变量里取 */
 .ecoku-comments {
     --ecoku-theme: var(--bg-color);
-    --ecoku-entry: var(--quote-bg-color);
+    --ecoku-entry: rgba(0, 0, 0, 0.02);
     --ecoku-primary: var(--text-color);
     --ecoku-secondary: var(--text-pale-color);
     --ecoku-content: var(--text-color);
@@ -17,6 +17,7 @@
 }
 
 .dark .ecoku-comments {
+    --ecoku-entry: rgba(255, 255, 255, 0.03);
     --ecoku-border-soft: rgba(193, 193, 193, 0.14);
 }
 
@@ -32,7 +33,5 @@
 
 /* 发表框给一圈和正文里引用块同级的淡边框 */
 .ecoku-comments .ecoku-composer {
-    border: 1.5px solid var(--detail-border-color);
     border-radius: var(--detail-border-radius);
-    background: var(--quote-bg-color);
 }
