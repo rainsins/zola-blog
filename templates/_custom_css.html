@@ -74,4 +74,30 @@
         --block-code-border-color: var(--primary-color);
         --detail-border-color: var(--primary-color);
     }
+
+    /* 页脚的两个穿梭按钮，跟主题切换按钮同风格 */
+    footer .right #wormhole-btn,
+    footer .right #travellings-btn {
+        -webkit-tap-highlight-color: transparent;
+        border: none;
+        background-color: transparent;
+        text-decoration: none;
+        cursor: pointer;
+        color: var(--text-decoration-color);
+        padding: 4px;
+        line-height: 0;
+        display: inline-flex;
+        align-items: center;
+        transition: color 0.2s ease;
+    }
+
+    footer .right #wormhole-btn:hover,
+    footer .right #travellings-btn:hover {
+        color: var(--primary-color);
+    }
+
+    footer .right #wormhole-btn svg,
+    footer .right #travellings-btn svg {
+        scale: 0.65;
+    }
 </style>
