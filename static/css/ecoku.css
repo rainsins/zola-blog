@@ -35,3 +35,9 @@
 .ecoku-comments .ecoku-composer {
     border-radius: var(--detail-border-radius);
 }
+
+/* 默认两行，输入多了自己长高；Ecoku 原本是 7 行，且自己带了 !important 的 min-height */
+#ecoku-mount .ecoku-comments .ecoku-textarea {
+    height: calc(16px + 3.5em) !important;
+    min-height: calc(16px + 3.5em) !important;
+}
