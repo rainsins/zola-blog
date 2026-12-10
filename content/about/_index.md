@@ -73,12 +73,28 @@ toc = true
 
  - 主题： [Serene](https://github.com/isunjn/serene)
 
+## Service
+
+本站直接或间接受益于以下服务，向他们致以真挚的感激：
+
+ - [Zola](https://www.getzola.org/)：Rust 写的静态站点生成器，构建一次两百毫秒
+ - [serene](https://github.com/isunjn/serene)：主题，我在它的基础上改了不少东西
+ - [GitHub](https://github.com/)：代码托管，以及 Actions 的构建队列
+ - [Cloudflare](https://www.cloudflare.com/)：DNS 解析、CDN 和 Pages
+ - [老薛主机](https://www.laoxuehost.com)：站点托管，免备案
+ - [Ecoku](https://ecoku.zsh.moe/)：自托管的评论系统，数据存在自己的 SQLite 里
+ - [Caddy](https://caddyserver.com/)：反向代理和自动 HTTPS
+ - [Docker](https://www.docker.com/)：跑评论系统和另外几样自建服务
+ - [cpolar](https://www.cpolar.com/)：内网穿透，把评论接口暴露到公网
+ - [中文网字计划](https://chinese-font.netlify.app/)：京華老宋体的免费字体 CDN
+
 ## Contact
 
  - Email： rainsin(at)qq.com
  - Github： [Rainsin's Github](https://github.com/rainsins/zola-blog)
  - 有问题可以通过邮箱联系我，或者在blogroll中留言，也可以直接在github上给我提issue。
 
+感谢您花费时间阅读本页面，祝您天天开心，生活愉快！
 
 <style>
 /* 默认全灰，加个平滑过渡 */
