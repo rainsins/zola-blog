@@ -1,12 +1,18 @@
 {# Ecoku 的样式和脚本由 comment.html 里的 loader 负责，这里只保留主题自己的小调整 #}
 <style>
-    .ecoku-shell {
-        padding: 0 15px;
-    }
-
     /* 跟正文同宽，不要 loader 默认的 720px 上限 */
     #ecoku-mount .ecoku-comments {
         max-width: none;
+    }
+
+    .ecoku-composer {
+        border: 1.5px solid var(--primary-color);
+        border-color: var(--block-code-border-color);
+        border-radius: var(--block-code-border-radius);
+    }
+
+    .ecoku-comments .ecoku-textarea {
+        min-height: calc(16px + 6em) !important;
     }
 
 </style>
