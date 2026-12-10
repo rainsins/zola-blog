@@ -1,0 +1,32 @@
+/* Ecoku 评论区跟随站点配色，明暗都从 blog 的变量里取 */
+.ecoku-comments {
+    --ecoku-theme: var(--bg-color);
+    --ecoku-entry: var(--bg-color);
+    --ecoku-primary: var(--text-color);
+    --ecoku-secondary: var(--text-pale-color);
+    --ecoku-content: var(--text-color);
+    --ecoku-border: var(--text-decoration-color);
+    --ecoku-border-soft: rgba(47, 48, 48, 0.12);
+    --ecoku-accent: var(--primary-color);
+    --ecoku-focus: var(--primary-pale-color);
+    --ecoku-radius: 0px;
+    --ecoku-radius-sm: 0px;
+    --ecoku-shadow: none;
+    --ecoku-font-size: var(--font-size);
+    --ecoku-font-mono: var(--code-font);
+}
+
+.dark .ecoku-comments {
+    --ecoku-border-soft: rgba(193, 193, 193, 0.14);
+}
+
+/* 站点正文没有圆角和阴影，评论区也去掉 */
+.ecoku-comments {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.ecoku-comments .ecoku-comment-node,
+.ecoku-comments .ecoku-composer {
+    border-radius: 0;
+}
