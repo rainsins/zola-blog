@@ -29,7 +29,7 @@ jobs:
           install --mode=700 --directory ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan --host "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
           rsync --archive --compress --delete \
             --rsh "ssh -i ~/.ssh/deploy_key -o BatchMode=yes" \
             public/ "root@${VPS_HOST}:/var/www/blog/"
