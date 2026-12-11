@@ -38,7 +38,8 @@
 
 /* 默认两行，输入多了自己长高；Ecoku 原本是 7 行，且自己带了 !important 的 min-height */
 #ecoku-mount .ecoku-comments .ecoku-textarea {
-    height: calc(16px + 3.5em) !important;
+    /* height 不加 !important，否则会盖掉用户拖动右下角设置的 inline 高度 */
+    height: calc(16px + 3.5em);
     min-height: calc(16px + 3.5em) !important;
 }
 
