@@ -80,11 +80,13 @@ toc = true
 
  - 域名：rainsin.cn <- Godaddy
 
- - 空间：老薛主机 || Cloudflare Pages
+ - 空间：[野草云](https://www.yecaoyun.com) 香港 VPS，Debian 13，免备案
 
  - 用什么写：[Zed](https://zed.dev/) · Garuda Linux
 
- - 构建：　Zola · Cloudflare Worker || Github Action
+ - 构建：Zola · GitHub Actions
+
+ - 部署：rsync over SSH，Let's Encrypt 签发证书
 
  - 主题： [Serene](https://github.com/isunjn/serene)
 
@@ -95,10 +97,12 @@ toc = true
  - [Zola](https://www.getzola.org/)：Rust 写的静态站点生成器，构建一次两百毫秒
  - [serene](https://github.com/isunjn/serene)：主题，我在它的基础上改了不少东西
  - [GitHub](https://github.com/)：代码托管，以及 Actions 的构建队列
- - [Cloudflare](https://www.cloudflare.com/)：DNS 解析、CDN 和 Pages
- - [老薛主机](https://www.laoxuehost.com)：站点托管，免备案
+ - [Cloudflare](https://www.cloudflare.com/)：DNS 解析
+ - [野草云](https://www.yecaoyun.com)：香港 VPS，站点托管，免备案
+ - [Nginx](https://nginx.org/)：静态文件服务和 HTTPS
+ - [Let's Encrypt](https://letsencrypt.org/)：免费证书，certbot 自动续期
  - [Ecoku](https://ecoku.zsh.moe/)：自托管的评论系统，数据存在自己的 SQLite 里
- - [Caddy](https://caddyserver.com/)：反向代理和自动 HTTPS
+ - [Caddy](https://caddyserver.com/)：家里那台机器上给评论接口做反向代理
  - [Docker](https://www.docker.com/)：跑评论系统和另外几样自建服务
  - [cpolar](https://www.cpolar.com/)：内网穿透，把评论接口暴露到公网
  - [中文网字计划](https://chinese-font.netlify.app/)：京華老宋体的免费字体 CDN
