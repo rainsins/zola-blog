@@ -41,3 +41,17 @@
     height: calc(16px + 3.5em) !important;
     min-height: calc(16px + 3.5em) !important;
 }
+
+/* 站点的 header / article 选择器会漏进评论区，造成额外的 15px 缩进。
+   body.post article 的权重比 .ecoku-comments article 高，这里用类选择器压过它 */
+.ecoku-comments header,
+.ecoku-comments .ecoku-comment-node {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* 跟正文的内容区对齐，正文自己有 15px 内边距 */
+.ecoku-shell {
+    padding-left: 15px;
+    padding-right: 15px;
+}
