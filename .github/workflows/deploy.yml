@@ -1,41 +1,35 @@
-name: Deploy Zola Site to LaoXue Host
+name: Deploy Zola Site
 
 on:
   push:
     branches:
-      - main  # 如果默认分支是 master，请修改为 master
+      - main
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. 检出代码
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          submodules: true  # 如果你的主题是通过 git submodule 引入的，必须加上这句
+          submodules: true
           fetch-depth: 0
 
-      # 2. 仅构建 Zola 静态文件（注意这里必须用 env）
-      - name: Build Zola Site
-        uses: shalzz/zola-deploy-action@v0.22.1  # 可以使用最新的版本号
+      - name: Build Zola site
+        uses: shalzz/zola-deploy-action@v0.22.1
         env:
-          BUILD_ONLY: true  # 官方文档要求：仅构建不自动发布到 gh-pages
+          BUILD_ONLY: true
 
-      - name: Fix public directory permissions
-        run: sudo chown -R $USER:$GROUPS ./public
-
-      # 3. 将构建产物 (public 目录) 通过 FTP 上传到老薛主机
-      - name: Sync files via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          port: 21
-          local-dir: ./public/
-          server-dir: public_html/   # 去掉开头的 ./，直接指向 public_html/
-          security: loose            # 兼容 cPanel FTP 握手
-          dangerous-clean-slate: false
+      - name: Deploy over SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          install --mode=700 --directory ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan --host "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync --archive --compress --delete \
+            --rsh "ssh -i ~/.ssh/deploy_key -o BatchMode=yes" \
+            public/ "root@${VPS_HOST}:/var/www/blog/"
