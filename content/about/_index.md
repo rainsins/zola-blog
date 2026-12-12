@@ -17,7 +17,7 @@ toc = true
 
 ## Profile
 
-甘肃天水，黄土高原上一个小农村，三十多户人家。这里的冬天很长，但四季分明，远山的轮廓在晴天里清晰得像是修剪出来的。这里生活着我们的祖祖辈辈，他们累世聚居，守望相助，泥土在他们的手中变得柔软，而感情在他们手中变得坚硬。
+甘肃天水，黄土高原上一个小农村，三十多户人家。这里的冬天很长，但四季分明，远山的轮廓在晴天里清晰得像是修剪出来的。这里生活着我的祖祖辈辈，他们累世聚居，守望相助，泥土在他们的手中变得柔软，而感情在他们手中变得坚硬。
 
 {{ figure(src="/img/about.webp", alt="我的社会化的启蒙地", caption="") }}
 
@@ -78,7 +78,7 @@ toc = true
 
 ## Deploy
 
- - 域名：rainsin.cn <- Godaddy
+ - 域名：rainsin.cn 阿里云 <- Godaddy
 
  - 空间：[野草云](https://www.yecaoyun.com) 香港 VPS，Debian 13，免备案
 
@@ -95,7 +95,7 @@ toc = true
 本站直接或间接受益于以下服务，向他们致以真挚的感激：
 
  - [Zola](https://www.getzola.org/)：Rust 写的静态站点生成器，构建一次两百毫秒
- - [serene](https://github.com/isunjn/serene)：主题，我在它的基础上改了不少东西
+ - [Serene](https://github.com/isunjn/serene)：主题，我在它的基础上改了不少东西
  - [GitHub](https://github.com/)：代码托管，以及 Actions 的构建队列
  - [Cloudflare](https://www.cloudflare.com/)：DNS 解析
  - [野草云](https://www.yecaoyun.com)：香港 VPS，站点托管，免备案
@@ -104,7 +104,7 @@ toc = true
  - [Ecoku](https://ecoku.zsh.moe/)：自托管的评论系统，数据存在自己的 SQLite 里
  - [Caddy](https://caddyserver.com/)：家里那台机器上给评论接口做反向代理
  - [Docker](https://www.docker.com/)：跑评论系统和另外几样自建服务
- - [cpolar](https://www.cpolar.com/)：内网穿透，把评论接口暴露到公网
+ - [Cpolar](https://www.cpolar.com/)：内网穿透，把评论接口暴露到公网
  - [中文网字计划](https://chinese-font.netlify.app/)：京華老宋体的免费字体 CDN
 
 ## Contact
