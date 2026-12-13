@@ -33,7 +33,7 @@
   {% endif %}
   {% block content %}{% endblock content %}
   {% block script %}{% endblock script %}
-  {% if page.extra.charch %}
+  {% if page.extra.charch and not page.extra.palt %}
   <script src="{{ get_url(path='vendor/charch/charch.build.js') }}"></script>
   <script type="text/javascript">
     Charch(document);

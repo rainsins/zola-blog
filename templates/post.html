@@ -45,6 +45,9 @@
     });
 </script>
 {% endif %}
+{% if not page.extra.charch %}{% if page.extra.palt is not defined or page.extra.palt %}
+<link rel="stylesheet" href="{{ get_url(path='vendor/palt/typesetter.min.css') }}">
+{% endif %}{% endif %}
 {% endblock head %}
 
 {% block content %}
@@ -157,4 +160,15 @@
 </script>
 {% endif %}
 
+{% if not page.extra.charch %}{% if page.extra.palt is not defined or page.extra.palt %}
+<script src="{{ get_url(path='vendor/palt/typesetter.min.js') }}"></script>
+<script>
+  onDomReady(function () {
+    if (typeof Typesetter === 'undefined') return;
+    // Chrome 等已支持原生 text-spacing 时跳过，避免与 .prose 的 CSS 标点压缩双重生效
+    if (window.CSS && CSS.supports('text-spacing', 'trim-start')) return;
+    new Typesetter({ useWordBreak: true, wrapLatin: true }).renderToSelector('.prose');
+  });
+</script>
+{% endif %}{% endif %}
 {% endblock script %}
