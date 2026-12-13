@@ -412,4 +412,4 @@ opencode stats --cost
 
 加一个查文档的子代理。留一个只读、能联网的 agent，专门去翻官方文档和 GitHub issue，省得主代理自己一边翻网页一边改代码。
 
-技能去哪找，我另写了一篇，[去哪找现成的 Agent 技能](/posts/agent-skills/)。
+<!-- 技能去哪找，我另写了一篇，[去哪找现成的 Agent 技能](/posts/agent-skills/)。 -->
