@@ -22,9 +22,10 @@
         color: var(--quote-text-color);
     }
 
-    /* 窄屏只收右边，左边保持原来的缩进 */
+    /* 窄屏左右内边距一致，比桌面收窄 */
     @media (max-width: 620px) {
         .prose .quote {
+            padding-left: 1.2em;
             padding-right: 1.2em;
         }
 
