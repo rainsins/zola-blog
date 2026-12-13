@@ -81,5 +81,12 @@ d0553556faaae1724f03a03f12ddc601909962c04131aba81fc45a25dbe9c638 *无双大蛇3.
 36fd231565728ea1597ed616f46ae568ca006879e4276a7533d23a962bee3e86 *无双大蛇3.7z.002
 ```
 
+<h4>年年<sup>++</sup></h4>
+
+> 用磁力做了一个22套的种子，增添的，有一部分需要密码：`TG@coserTG`，需要网络支持IPv6。
+
+```
+magnet:?xt=urn:btih:d7b2f04ba6f2e4407504126752b47aac71fe55d3&dn=%E5%B9%B4%E5%B9%B4&xl=11460180267&tr=udp%3A%2F%2Ffnos.rainsin.cn%3A6969%2Fannounce&tr=http%3A%2F%2Ffnos.rainsin.cn%3A6969%2Fannounce&tr=https%3A%2F%2Ffnos.rainsin.cn%3A7070%2Fannounce
+```
 
 <script defer src="/js/nian.js"></script>
