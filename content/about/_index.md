@@ -15,11 +15,11 @@ reaction = false
 toc = true
 +++
 
+{{ figure(src="/img/about-village.webp", alt="我的社会化的启蒙地", caption="") }}
+
 ## Profile
 
 甘肃天水，黄土高原上一个小农村，三十多户人家。这里的冬天很长，但四季分明，远山的轮廓在晴天里清晰得像是修剪出来的。这里生活着我的祖祖辈辈，他们累世聚居，守望相助，泥土在他们的手中变得柔软，而感情变得坚硬。
-
-{{ figure(src="/img/about.webp", alt="我的社会化的启蒙地", caption="") }}
 
 <!--{{ figure(src="/img/home.webp", alt="我的社会化的启蒙地", caption="我的社会化的初始地") }}-->
 
