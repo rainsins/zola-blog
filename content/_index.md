@@ -11,7 +11,7 @@ footer = false
 name = "Dasein"
 id = "rainsin"
 bio = "如人饮水，冷暖自知"
-avatar = "img/avatar.png"
+avatar = "img/avatar-120.webp"
 links = [
     { name = "GitHub", icon = "github", url = "https://github.com/rainsins" },
     { name = "Email", icon = "email", url = "mailto:1820278582@qq.com" },

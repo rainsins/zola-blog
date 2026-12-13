@@ -31,7 +31,7 @@ comment = true
 {
     name: "cogito",
     url: "https://blog.rainsin.cn",
-    img: "https://blog.rainsin.cn/img/avatar.png", 
+    img: "https://blog.rainsin.cn/img/avatar-120.webp", 
     dec: "如人饮水，冷暖自知。",
     email: "rainsin(at)qq.com"
 }
