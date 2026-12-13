@@ -27,6 +27,11 @@
         .prose .quote {
             padding-right: 1.2em;
         }
+
+        /* 引号装饰在手机上占地方，去掉 */
+        .prose .quote .icon {
+            display: none !important;
+        }
     }
     /* 引用块内段落 - Times New Roman 换成 Literata 更统一 */
     .prose:not(#brief) .quote .content p {
