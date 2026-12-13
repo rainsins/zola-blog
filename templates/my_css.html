@@ -20,14 +20,12 @@
         padding: 2em 2.8em;
         background-color: var(--quote-bg-color);
         color: var(--quote-text-color);
-        box-sizing: border-box;
     }
 
-    /* 窄屏上 2.8em 的左右内边距会吃掉大半宽度，收一收 */
+    /* 窄屏只收右边，左边保持原来的缩进 */
     @media (max-width: 620px) {
         .prose .quote {
-            padding: 1.2em 1.1em;
-            margin: 1.5em 0;
+            padding-right: 1.2em;
         }
     }
     /* 引用块内段落 - Times New Roman 换成 Literata 更统一 */
