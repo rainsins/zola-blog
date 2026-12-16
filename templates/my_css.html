@@ -74,4 +74,65 @@
         font-size: 0.85em;
         color: var(--text-pale-color);
     }
+    /* 留春笺 */
+    .prose .about-spring {
+        position: relative;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 1em auto 2em;
+        padding: 1.3em 2em;
+        border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        border-radius: 6px;
+        font: 22px/1.9 "KingHwa_OldSong", serif;
+        text-align: center;
+        letter-spacing: 0.12em;
+        text-indent: 0.6em;
+        overflow: hidden;
+    }
+
+    .about-spring span {
+        white-space: nowrap;
+    }
+
+    .about-spring-web {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: block;
+        width: 68px;
+        height: 68px;
+        transform: translate(15%, -15%);
+        pointer-events: none;
+    }
+
+    .about-spring-web svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .about-spring-web::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0.48em;
+        height: 0.72em;
+        border-radius: 85% 12% 65% 45%;
+        background: linear-gradient(145deg, #bd586ab3, #de87955c);
+        transform: translate(-50%, -50%) rotate(28deg);
+    }
+
+    @media (max-width: 560px) {
+        .about-spring-web {
+            width: 52px;
+            height: 52px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .about-spring span {
+            display: block;
+        }
+    }
 </style>
