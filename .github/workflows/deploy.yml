@@ -33,3 +33,19 @@ jobs:
           rsync --archive --compress --checksum --delete \
             --rsh "ssh -i ~/.ssh/deploy_key -o BatchMode=yes" \
             public/ "root@${VPS_HOST}:/var/www/blog/"
+
+      - name: Fix public directory permissions
+        run: sudo chown -R $USER:$GROUPS ./public
+
+      - name: Sync files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./public/
+          server-dir: public_html/
+          security: loose
+          dangerous-clean-slate: false
