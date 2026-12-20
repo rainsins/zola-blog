@@ -5,6 +5,7 @@ updated = 2026-12-09
 description = "从安装到接入 Zed，配出便宜主代理加三个子代理的分工流程，让改代码的活有人干、有人验。"
 [taxonomies]
 tags = ["OpenCode", "AI", "教程", "工作流", "子代理", "Zed"]
+categories = ["教程"]
 [extra]
 features = []
 reaction = true

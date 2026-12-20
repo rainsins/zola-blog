@@ -6,6 +6,7 @@ description = "对爱比克泰德《手册》中“归还”观念的反思，�
 
 [taxonomies]
 tags = ["斯多葛", "爱比克泰德", "哲学", "情感", "理性", "题记"]
+categories = ["杂文"]
 [extra]
 features = []
 reaction = true

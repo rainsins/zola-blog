@@ -5,6 +5,7 @@ updated = 2026-06-06
 description = "年年（NNian）摄影与写真作品合集，含夸克网盘资源分享，收录多套艺术摄影图集。"
 [taxonomies]
 tags = ["年年", "摄影", "写真", "艺术", "资源分享", "nnian"]
+categories = ["资源"]
 [extra]
 features = []
 reaction = true

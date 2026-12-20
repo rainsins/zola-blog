@@ -7,6 +7,7 @@ description = "记录从 Jekyll 迁移到 Zola 静态站点生成器的过程，
 
 [taxonomies]
 tags = ["SSG", "Zola", "Jekyll", "Cloudflare", "部署", "静态站点", "Rust"]
+categories = ["教程"]
 [extra]
 features = []
 reaction = true

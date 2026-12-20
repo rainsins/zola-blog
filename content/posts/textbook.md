@@ -6,6 +6,7 @@ description = "汇总小学、初中、高中各学科教材 PDF 资源（人教
 
 [taxonomies]
 tags = ["教材", "PDF", "小学", "初中", "高中", "教育", "资源下载", "夸克网盘"]
+categories = ["资源"]
 [extra]
 features = []
 reaction = true
