@@ -6,7 +6,7 @@ description = "基于王德峰教授课程，逐条精读《关于费尔巴哈�
 
 [taxonomies]
 tags = ["马克思哲学", "费尔巴哈提纲", "历史唯物主义"]
-categories = ["杂文"]
+categories = ["读书"]
 [extra]
 features = []
 reaction = true
