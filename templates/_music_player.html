@@ -1,0 +1,16 @@
+<section class="mp-root mp-float" aria-label="音乐播放器" hidden>
+  <div class="mp-panel" id="mp-panel" hidden>
+    {% include "_music_display.html" %}
+    <div class="mp-controls">
+      {% include "_music_buttons.html" %}
+      <input class="mp-range mp-volume" type="range" min="0" max="100" step="5" value="80" aria-label="音量">
+      <button class="mp-btn mp-list-toggle" type="button" aria-label="歌单" aria-expanded="false" aria-controls="mp-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+    </div>
+    <ol class="mp-list" id="mp-list" hidden>
+      {% for t in music.tracks %}
+      <li data-title="{{ t.title }}" data-artist="{{ t.artist | default(value='') }}" data-src="{{ t.src }}" data-cover="{{ t.cover | default(value='') }}"></li>
+      {% endfor %}
+    </ol>
+  </div>
+  <button class="mp-btn mp-toggle" type="button" aria-label="展开音乐播放器" aria-expanded="false" aria-controls="mp-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+</section>

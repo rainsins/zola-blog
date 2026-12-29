@@ -1,13 +1,5 @@
 [[collection]]
 type="box"
-img="/img/collection/store.png"
-link="https://storeweb.cn"
-rotate=true
-title="个站商店"
-subtitle="一个精致的，带社交元素的个人网站发布平台，博客收录网站。"
-
-[[collection]]
-type="box"
 img="/img/collection/club.png"
 link="https://www.blogsclub.org"
 rotate=true

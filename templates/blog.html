@@ -1,5 +1,6 @@
 {% import "macros/prose.html" as macros %}
 {% import "macros/seo.html" as seo %}
+{% import "macros/post_item.html" as post_item %}
 {% extends "_base.html" %}
 
 {% block page %}blog{% endblock page%}
@@ -33,22 +34,14 @@
     {% endif %}
     <h2 class="category">{{ category_name }}</h2>
     <div class="post-list categorized">
-      {% for post in posts %}
-      <a class="post instant {% if post.extra.featured %}featured{% endif %}" href="{{ post.permalink }}">
-        <span>{{ post.title }}{% if post.taxonomies.categories is defined %}<span class="post-category">[{{ post.taxonomies.categories[0] }}]</span>{% endif %}</span>
-        <span class="date">{{ post.date | date(format=section.extra.date_format) }}</span>
-      </a>
-      {% endfor %}
+      {% for post in posts %}{% if post.extra.pinned %}{{ post_item::item(post=post, date_format=section.extra.date_format, show_category=true) }}{% endif %}{% endfor %}
+      {% for post in posts %}{% if not post.extra.pinned %}{{ post_item::item(post=post, date_format=section.extra.date_format, show_category=true) }}{% endif %}{% endfor %}
     </div>
     {% endfor %}
     {% else %}
     <div class="post-list">
-      {% for post in section.pages %}
-      <a class="post instant {% if post.extra.featured %}featured{% endif %}" href="{{ post.permalink }}">
-        <span>{{ post.title }}{% if post.taxonomies.categories is defined %}<span class="post-category">[{{ post.taxonomies.categories[0] }}]</span>{% endif %}</span>
-        <span class="date">{{ post.date | date(format=section.extra.date_format) }}</span>
-      </a>
-      {% endfor %}
+      {% for post in section.pages %}{% if post.extra.pinned %}{{ post_item::item(post=post, date_format=section.extra.date_format, show_category=true) }}{% endif %}{% endfor %}
+      {% for post in section.pages %}{% if not post.extra.pinned %}{{ post_item::item(post=post, date_format=section.extra.date_format, show_category=true) }}{% endif %}{% endfor %}
     </div>
     {% endif %}
   </main>

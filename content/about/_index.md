@@ -15,6 +15,8 @@ reaction = false
 toc = true
 +++
 
+{{ status(label="闭关中", note="暂别喧嚣，闭门读书") }}
+
 <div class="about-spring"><span>蛛丝网落花，</span><span>也要留春住。</span>
   <i class="about-spring-web" aria-hidden="true">
     <svg viewBox="0 0 68 68" focusable="false">
@@ -48,7 +50,7 @@ toc = true
 
 <!--{{ figure(src="/img/about-village.webp", alt="我的社会化的启蒙地", caption="") }}-->
 
-甘肃天水，黄土高原上一个小农村，三十多户人家。这里的冬天很长，但四季分明，远山的轮廓在晴天里清晰得像是修剪出来的。这里生活着我的祖祖辈辈，他们累世聚居，守望相助，泥土在他们的手中变得柔软，而感情变得坚硬。
+{{ float_img(src="/img/about-village.webp", alt="旧画",align="right",caption="") }}甘肃天水，黄土高原上一个小农村，三十多户人家。这里的冬天很长，但四季分明，远山的轮廓在晴天里清晰得像是修剪出来的。这里生活着我的祖祖辈辈，他们累世聚居，守望相助。
 
 <!--{{ figure(src="/img/home.webp", alt="我的社会化的启蒙地", caption="我的社会化的初始地") }}-->
 
@@ -74,19 +76,32 @@ toc = true
 
  - 享受：美食、折腾Linux、收集<small>（在网盘里囤积永远也不会看得课程，硬盘里整理永远看不全的片和写真集）</small>、朋友线下聊天、任何可以进入心流的活动<small>（思考哲学、想题、冥想、散步等等）</small>
 
+## 游戏
+
+
+
+<div class="games-tabs" role="tablist" aria-label="游戏">
+  <button type="button" class="games-tab is-active" role="tab" id="games-tab-playing" aria-controls="games-panel-playing" aria-selected="true">正在玩</button>
+  <button type="button" class="games-tab" role="tab" id="games-tab-library" aria-controls="games-panel-library" aria-selected="false" tabindex="-1">游戏库</button>
+</div>
+<div class="games-panel" role="tabpanel" id="games-panel-playing" aria-labelledby="games-tab-playing">
+{{ steam_game(file="dead-cells.json") }}
+</div>
+<div class="games-panel" role="tabpanel" id="games-panel-library" aria-labelledby="games-tab-library" hidden>
+{{ game_library() }}
+</div>
+
 ## 技术
 
 {{ collection(file="skills.toml") }}
 
 ## 内容
 
-写什么呢？一切随缘吧。
+{{ float_img(src="/img/about/borghese-still-life-1600.webp", alt="旧画", width=500, height=50 ,caption="花、水果和蔬菜") }}写什么呢？一切随缘吧。
 
-关于原创性：我自己没有什么原创的思想，在我的眼里思想总是旧的。由于能力有限，我光了解马克思的思想就花了不小的力气。这让我知道了，我在思想上欠下了不小的债务，这辈子注定是要还债的。里面的文章可能只有“随笔”会有一点点的原创性，其他的所有东西都是旧的东西。
+关于原创性：由于能力有限，我自己没有什么原创的思想。愚拙的我光是了解马克思的思想就花了不小的力气，这让我知道了，在这些大思想家的鸿篇巨著中我欠下了不小的债务，这辈子注定是要还债的。里面的文章可能只有“随笔”会有一点点的原创性，其他的所有东西都是旧的东西。
 
-关于文笔：如同上面的思想上的债务一样，现在的我也是要还之前没有好好学习语文的债了。
-
-<figure>
+<!--<figure>
   <img
     src="/img/about/borghese-still-life-1600.webp"
     srcset="/img/about/borghese-still-life-800.webp 800w, /img/about/borghese-still-life-1600.webp 1600w"
@@ -98,7 +113,7 @@ toc = true
     decoding="async"
   />
   <figcaption>花、水果和蔬菜</figcaption>
-</figure>
+</figure>-->
 
 ## 部署
 

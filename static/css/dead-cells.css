@@ -1,0 +1,585 @@
+/* about 页 · 游戏标签页与 Steam 库 */
+.games-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 1.4em 0 1.1em;
+    border-bottom: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+}
+
+.prose .games-tab {
+    position: relative;
+    margin: 0;
+    padding: 8px 14px 10px;
+    border: none;
+    border-radius: 4px 4px 0 0;
+    background: transparent;
+    color: var(--text-pale-color);
+    font: inherit;
+    font-size: 0.88em;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.prose .games-tab:hover {
+    color: var(--primary-color);
+}
+
+.prose .games-tab[aria-selected="true"] {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.prose .games-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: -1px;
+    left: 12px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--primary-color);
+}
+
+.prose .games-tab:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.games-panel[hidden] {
+    display: none;
+}
+
+.steam-library {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 1.1em 0 0;
+}
+
+.prose .steam-library a.sl-game {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--text-color) 16%, transparent);
+    border-radius: 6px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s;
+}
+
+.prose .steam-library a.sl-game:hover {
+    border-color: var(--primary-color);
+    opacity: 1;
+}
+
+.prose .steam-library .sl-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    aspect-ratio: 460 / 215;
+    object-fit: cover;
+}
+
+.sl-info {
+    padding: 8px 10px 10px;
+}
+
+.sl-name {
+    font-size: 0.86em;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-color);
+    transition: color 0.15s;
+}
+
+.prose .steam-library a.sl-game:hover .sl-name {
+    color: var(--primary-color);
+}
+
+.sl-meta {
+    margin-top: 2px;
+    font-size: 0.74em;
+    line-height: 1.5;
+    color: var(--text-pale-color);
+    font-variant-numeric: tabular-nums;
+}
+
+.prose .gl-source {
+    margin: 14px 0 0;
+    font-size: 0.72em;
+    line-height: 1.5;
+    color: var(--text-pale-color);
+    opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+    .steam-library {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .sl-info {
+        padding: 7px 8px 8px;
+    }
+
+    .sl-name {
+        font-size: 0.8em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prose .games-tab,
+    .prose .steam-library a.sl-game,
+    .sl-name {
+        transition: none;
+    }
+}
+
+/* about 页 · Dead Cells 游戏板块 */
+.dc-game {
+    margin: 1.5em 0;
+    padding: 18px 20px;
+    border: 1px solid color-mix(in srgb, var(--text-color) 16%, transparent);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.prose .dc-game h3,
+.prose .dc-game h4,
+.prose .dc-game p {
+    margin: 0;
+    width: auto;
+}
+
+.prose .dc-game ol,
+.prose .dc-game ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.prose .dc-game li {
+    margin: 0;
+}
+
+.prose .dc-game li::marker {
+    content: none;
+}
+
+.prose .dc-game img {
+    margin: 0;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.prose .dc-game a {
+    border-bottom: none;
+    color: inherit;
+}
+
+.prose .dc-game a:hover {
+    color: var(--primary-color);
+}
+
+.dc-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.dc-icon {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    filter: grayscale(100%);
+    opacity: 0.75;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.dc-game:hover .dc-icon {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.dc-title-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.prose .dc-game .dc-name {
+    font-size: 1.15em;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+}
+
+.dc-sub {
+    margin-top: 2px;
+    font-size: 0.78em;
+    line-height: 1.5;
+    color: var(--text-pale-color);
+}
+
+.dc-hours {
+    flex: none;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.dc-hours-num {
+    display: block;
+    font-size: 1.6em;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--primary-color);
+}
+
+.dc-hours-unit {
+    font-size: 0.72em;
+    letter-spacing: 0.1em;
+    color: var(--text-pale-color);
+}
+
+.dc-progress {
+    margin-top: 18px;
+}
+
+.dc-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.8em;
+    color: var(--text-pale-color);
+    font-variant-numeric: tabular-nums;
+}
+
+.dc-progress-meta strong {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.05em;
+}
+
+.dc-bar {
+    height: 6px;
+    margin-top: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--text-color) 10%, transparent);
+}
+
+.dc-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--primary-color);
+}
+
+.dc-footnote {
+    margin-top: 10px;
+    font-size: 0.78em;
+    line-height: 1.6;
+    color: var(--text-pale-color);
+}
+
+.dc-footnote strong {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.prose .dc-game .dc-h {
+    margin: 22px 0 8px;
+    font-size: 0.88em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.dc-recent-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-top: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent);
+}
+
+.dc-recent-item:first-child {
+    border-top: none;
+}
+
+.dc-recent-item img {
+    flex: none;
+    width: 36px;
+    height: 36px;
+}
+
+.dc-recent-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dc-recent-name {
+    font-size: 0.9em;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.dc-recent-desc {
+    margin-top: 1px;
+    font-size: 0.78em;
+    line-height: 1.55;
+    color: var(--text-pale-color);
+}
+
+.dc-recent-meta {
+    margin-top: 2px;
+    font-size: 0.72em;
+    line-height: 1.5;
+    color: var(--text-pale-color);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+}
+
+.dc-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 5px;
+    border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+    border-radius: 2px;
+    font-size: 0.68em;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-pale-color);
+    vertical-align: 1px;
+}
+
+.prose .dc-game .dc-all {
+    display: block;
+    margin: 18px 0 0;
+    padding: 14px 0 0;
+    border: none;
+    border-top: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+    border-radius: 0;
+}
+
+.prose .dc-game .dc-all > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 0.88em;
+    font-weight: 600;
+    line-height: 1.5;
+    list-style: none;
+    cursor: pointer;
+}
+
+.dc-all > summary::-webkit-details-marker {
+    display: none;
+}
+
+.dc-all > summary::before {
+    content: "";
+    width: 0;
+    height: 0;
+    margin-right: 2px;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 5px solid var(--text-pale-color);
+    transition: transform 0.15s;
+}
+
+.dc-all[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.dc-all > summary span {
+    margin-left: 2px;
+    font-weight: 400;
+    color: var(--text-pale-color);
+    font-variant-numeric: tabular-nums;
+}
+
+.dc-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 4px;
+}
+
+.dc-filter {
+    padding: 3px 10px;
+    border: 1px solid color-mix(in srgb, var(--text-color) 16%, transparent);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--text-pale-color);
+    font: inherit;
+    font-size: 0.76em;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.dc-filter:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.dc-filter.is-active {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.dc-filter:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.dc-list {
+    max-height: 560px;
+    margin-top: 6px;
+    padding-right: 6px;
+    overflow-y: auto;
+}
+
+.dc-ach {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent);
+}
+
+.dc-ach:last-child {
+    border-bottom: none;
+}
+
+.dc-ach[hidden] {
+    display: none;
+}
+
+.dc-ach-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    filter: none;
+}
+
+.dc-ach.is-locked .dc-ach-icon {
+    filter: grayscale(1);
+    opacity: 0.45;
+}
+
+.dc-ach-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dc-ach-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+}
+
+.dc-ach-name {
+    font-size: 0.88em;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.dc-ach.is-locked .dc-ach-name {
+    color: var(--text-pale-color);
+}
+
+.dc-ach-pct {
+    flex: none;
+    margin-left: auto;
+    padding-left: 8px;
+    font-size: 0.72em;
+    color: var(--text-pale-color);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dc-ach-desc {
+    margin-top: 2px;
+    font-size: 0.78em;
+    line-height: 1.55;
+    color: var(--text-pale-color);
+}
+
+.dc-ach.is-locked .dc-ach-desc {
+    opacity: 0.85;
+}
+
+.dc-ach-meta {
+    margin-top: 2px;
+    font-size: 0.72em;
+    line-height: 1.5;
+    color: var(--primary-color);
+    font-variant-numeric: tabular-nums;
+}
+
+.dc-source {
+    margin-top: 14px;
+    font-size: 0.72em;
+    line-height: 1.5;
+    color: var(--text-pale-color);
+    opacity: 0.75;
+}
+
+.prose .dc-game .dc-source a {
+    color: inherit;
+    border-bottom: 1px solid currentColor;
+}
+
+@media (min-width: 640px) {
+    .dc-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+    }
+
+    .dc-ach:nth-last-child(2) {
+        border-bottom: none;
+    }
+
+    .dc-ach:nth-last-child(2):nth-child(odd) {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .dc-game {
+        padding: 14px;
+    }
+
+    .dc-head {
+        gap: 10px;
+    }
+
+    .dc-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .dc-hours-num {
+        font-size: 1.35em;
+    }
+
+    .dc-list {
+        max-height: 65vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dc-icon,
+    .dc-all > summary::before,
+    .dc-filter {
+        transition: none;
+    }
+}

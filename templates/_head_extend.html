@@ -123,4 +123,9 @@
         _heti.autoSpacing(); // 自动进行中西文混排美化和标点挤压
     });
 </script>
-{% endif %} {% include "head_comment.html" %}
+{% endif %}
+{% if section is defined and section.path == "/about/" %}
+<link rel="stylesheet" href="{{ get_url(path='css/dead-cells.css', cachebust=true) }}" />
+<script defer src="{{ get_url(path='js/dead-cells.js', cachebust=true) }}"></script>
+{% endif %}
+{% include "head_comment.html" %}

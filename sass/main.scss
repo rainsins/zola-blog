@@ -126,6 +126,10 @@ a:focus-visible {
         border-radius: var(--img-border-radius);
     }
 
+    figure img {
+        border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+    }
+
     figure {
         margin: 0 auto;
     }
@@ -977,6 +981,20 @@ body.prose-page {
         }
 
         .date {
+            white-space: nowrap;
+        }
+
+        .post-pin {
+            display: inline-block;
+            margin-left: 0.45em;
+            padding: 0 0.4em;
+            border: 1px solid var(--primary-pale-color);
+            border-radius: 3px;
+            font-size: 0.72em;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--primary-color);
+            vertical-align: 0.08em;
             white-space: nowrap;
         }
 
@@ -1872,6 +1890,146 @@ template {
 
 
 /* add */
+
+/* 个人状态徽标：低调的胶囊，不抢正文 */
+.site-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.2em;
+    padding: 4px 13px;
+    border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+    border-radius: 999px;
+    background: var(--quote-bg-color);
+    color: var(--text-pale-color);
+    font-size: 0.78em;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+}
+
+.site-status-dot {
+    flex: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    opacity: 0.75;
+}
+
+.site-status-label {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.site-status-note {
+    color: var(--text-pale-color);
+}
+
+.site-status-note::before {
+    content: "·";
+    margin-right: 7px;
+    opacity: 0.6;
+}
+
+@media (max-width: 400px) {
+    .site-status {
+        flex-wrap: wrap;
+        row-gap: 0;
+        padding: 5px 12px;
+    }
+}
+
+/* 黑白主题图片：src 为白天图，dark_src 为黑夜图，按 body.dark 切换 */
+.prose .theme-pic .theme-dark {
+    display: none;
+}
+
+body.dark .prose .theme-pic .theme-light {
+    display: none;
+}
+
+body.dark .prose .theme-pic .theme-dark {
+    display: block;
+}
+
+/* 图文环绕：图片浮动在段落一侧，正文绕排；窄屏恢复为居中块 */
+.prose .float-pic {
+    float: left;
+    width: min(var(--float-w, 38%), 320px);
+    max-width: 45%;
+    margin: 0.35em 1.4em 0.8em 0;
+    padding: 0;
+    border-radius: var(--img-border-radius);
+}
+
+.prose .float-pic-right {
+    float: right;
+    margin: 0.35em 0 0.8em 1.4em;
+}
+
+.prose .float-pic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: inherit;
+}
+
+.prose .float-pic figcaption {
+    width: auto;
+    margin: 0.55em 0 0;
+    font-size: 0.78em;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-pale-color);
+}
+
+/* 图片浮动结束后，标题、列表、代码块等另起一块，避免继续绕排 */
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6,
+.prose pre,
+.prose .codeblock,
+.prose table,
+.prose hr,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose details,
+.prose .mermaid,
+.prose figure:not(.float-pic) {
+    clear: both;
+}
+
+@media (max-width: 640px) {
+    .prose .float-pic,
+    .prose .float-pic-right {
+        float: none;
+        width: auto;
+        max-width: 100%;
+        margin: 1.4em auto;
+    }
+
+    .prose .float-pic img {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* 文章副标题：跟在主标题后，楷体、字号更小、颜色更淡 */
+.prose .post-title .post-subtitle {
+    margin-left: 0.55em;
+    font-family: "KT", "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 0.68em;
+    font-weight: 400;
+    color: var(--text-pale-color);
+    letter-spacing: 0.03em;
+}
 
 .collection-wrapper--grid {
   display: grid;

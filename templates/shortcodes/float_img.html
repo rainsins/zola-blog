@@ -1,0 +1,48 @@
+{#
+  图文环绕：把图片浮在段落左侧或右侧，后面的正文自动绕排。
+  单独一行插入，建议放在某段正文之前：
+    {{ float_img(src="/img/post/light.webp", dark_src="/img/post/dark.webp", alt="画作", caption="图注", align="left", width="38%") }}
+  参数：
+    align     left（默认）或 right
+    width     图片占正文宽度的比例，默认 38%
+    caption   可选图注
+    dark_src  可选，黑夜模式下使用的图片；不填则始终用 src
+    w / h     可选，原图像素尺寸，用于提前占位避免文字跳动
+  窄屏会自动取消浮动，变成普通居中大图。
+  不以 / 或协议开头的路径，按文章同目录资源处理。
+#}
+{% set align_value = align | default(value="left") %}
+{% if align_value != "right" %}{% set align_value = "left" %}{% endif %}
+{% set float_width = width | default(value="38%") %}
+{% set base = "" %}
+{% if page is defined and page.colocated_path %}
+  {% set base = get_url(path=page.colocated_path) %}
+{% elif section is defined and section.colocated_path %}
+  {% set base = get_url(path=section.colocated_path) %}
+{% endif %}
+{% if src is starting_with("/") or src is starting_with("http://") or src is starting_with("https://") or src is starting_with("//") or src is starting_with("data:") %}
+  {% set image_src = src %}
+{% elif base %}
+  {% set image_src = base ~ src %}
+{% else %}
+  {% set image_src = src %}
+{% endif %}
+{% set has_dark = dark_src is defined and dark_src %}
+{% if has_dark %}
+  {% if dark_src is starting_with("/") or dark_src is starting_with("http://") or dark_src is starting_with("https://") or dark_src is starting_with("//") or dark_src is starting_with("data:") %}
+    {% set dark_image_src = dark_src %}
+  {% elif base %}
+    {% set dark_image_src = base ~ dark_src %}
+  {% else %}
+    {% set dark_image_src = dark_src %}
+  {% endif %}
+{% endif %}
+<figure class="float-pic float-pic-{{ align_value }}{% if has_dark %} theme-pic{% endif %}" style="--float-w: {{ float_width }}">
+  {% if has_dark %}
+  <img class="theme-light" src="{{ image_src }}" alt="{{ alt | default(value='') }}"{% if w %} width="{{ w }}"{% endif %}{% if h %} height="{{ h }}"{% endif %} loading="lazy" decoding="async">
+  <img class="theme-dark" src="{{ dark_image_src }}" alt="{{ alt | default(value='') }}"{% if w %} width="{{ w }}"{% endif %}{% if h %} height="{{ h }}"{% endif %} loading="lazy" decoding="async">
+  {% else %}
+  <img src="{{ image_src }}" alt="{{ alt | default(value='') }}"{% if w %} width="{{ w }}"{% endif %}{% if h %} height="{{ h }}"{% endif %} loading="lazy" decoding="async">
+  {% endif %}
+  {% if caption %}<figcaption>{{ caption | trim | markdown(inline=true) | safe }}</figcaption>{% endif %}
+</figure>

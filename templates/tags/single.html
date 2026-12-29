@@ -1,0 +1,40 @@
+{% import "macros/prose.html" as macros %}
+{% import "macros/seo.html" as seo %}
+{% import "macros/post_item.html" as post_item %}
+{% extends "_base.html" %}
+
+{% block page %}tag-single{% endblock page %}
+{% block lang -%}
+{% set blog_section_path = config.extra.blog_section_path | trim_start_matches(pat="/") %}
+{% set section_md_path = blog_section_path ~ "/_index.md"%}
+{% set section = get_section(path=section_md_path, metadata_only=true) %}
+{%- if section.extra.lang %}{{ section.extra.lang }}{% else %}{{ lang }}{% endif -%}
+{%- endblock lang %}
+{% block title %}{{section.title}}{% endblock title %}
+{% block desc %}
+  {%- set blog_section_path = config.extra.blog_section_path | trim_start_matches(pat="/") -%}
+  {%- set section = get_section(path=blog_section_path ~ "/_index.md", metadata_only=true) -%}
+  {%- if section.extra.lang %}{% set og_lang = section.extra.lang %}{% else %}{% set og_lang = lang %}{% endif -%}
+  {{ seo::seo(
+      title=section.title,
+      desc=term.name,
+      url=term.permalink,
+      lang=og_lang
+  ) }}
+{% endblock desc %}
+
+{% block content %}
+<div id="wrapper">
+  {{ macros::back_link(path = get_url(path="/tags")) }}
+  <main class="layout-list">
+    <div class="title">
+      <span># {{ term.name }}</span>
+    </div>
+    <div class="post-list">
+      {% for post in term.pages %}{% if post.extra.pinned %}{{ post_item::item(post=post, date_format=section.extra.date_format, show_category=false) }}{% endif %}{% endfor %}
+      {% for post in term.pages %}{% if not post.extra.pinned %}{{ post_item::item(post=post, date_format=section.extra.date_format, show_category=false) }}{% endif %}{% endfor %}
+    </div>
+  </main>
+  {% include "_footer.html" %}
+</div>
+{% endblock content %}

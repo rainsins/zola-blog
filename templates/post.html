@@ -8,7 +8,7 @@
 {%- set section = get_section(path=section_md_path, metadata_only=true) -%}
 {%- if page.extra.lang %}{{page.extra.lang}}{% elif section.extra.lang %}{{section.extra.lang}}{% else %}{{page.lang}}{% endif -%}
 {%- endblock lang %}
-{% block title %}{{ page.title }}{% endblock title %}
+{% block title %}{{ page.title }}{% if page.extra.subtitle %} {{ page.extra.subtitle }}{% endif %}{% endblock title %}
 {% block desc %}
   {% if page.summary %}
     {% set desc = page.summary %}
@@ -101,7 +101,7 @@
         {%- if page.extra.link_space %} charch-link-space{% endif %}
         {%- if page.extra.line_height %} charch-line-height{% endif %}
       ">
-        <h1>{{ page.title }}</h1>
+        <h1 class="post-title">{{ page.title }}{% if page.extra.subtitle %}<span class="post-subtitle">{{ page.extra.subtitle | trim }}</span>{% endif %}</h1>
         <div id="post-info">
           <div id="date">
             <span id="publish">{{ page.date | date(format=section.extra.date_format) }}</span>

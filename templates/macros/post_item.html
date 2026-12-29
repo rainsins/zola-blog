@@ -1,0 +1,6 @@
+{% macro item(post, date_format, show_category) %}
+<a class="post instant{% if post.extra.featured %} featured{% endif %}{% if post.extra.pinned %} pinned{% endif %}" href="{{ post.permalink }}">
+  <span>{{ post.title }}{% if post.extra.pinned %}<span class="post-pin">置顶</span>{% endif %}{% if show_category and post.taxonomies.categories is defined %}<span class="post-category">[{{ post.taxonomies.categories[0] }}]</span>{% endif %}</span>
+  <span class="date">{{ post.date | date(format=date_format) }}</span>
+</a>
+{% endmacro item %}

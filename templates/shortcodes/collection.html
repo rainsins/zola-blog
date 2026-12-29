@@ -1,5 +1,9 @@
 {% import 'macros/collection.html' as marcos -%}
-{% set data = load_data(path="content" ~ section.path ~ file, format="toml") %}
+{% if path is defined %}
+  {% set data = load_data(path="content/" ~ path, format="toml") %}
+{% else %}
+  {% set data = load_data(path="content" ~ section.path ~ file, format="toml") %}
+{% endif %}
 
 {# 获取第一个元素的类型来确定布局 #}
 {% set collection_type = data.collection[0].type %}

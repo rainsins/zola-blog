@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+{% set music = load_data(path="data/music.toml", required=false) %}
+{% set has_music = music and music.tracks %}
+{% set has_music_embed = false %}
+{% if page.content and page.content is containing('class="mp-root mp-embed"') %}
+  {% set_global has_music_embed = true %}
+{% elif section.content and section.content is containing('class="mp-root mp-embed"') %}
+  {% set_global has_music_embed = true %}
+{% endif %}
 
 <html lang="{% block lang %}{% endblock lang %}">
 
@@ -17,6 +25,9 @@
   <link rel="stylesheet" href="{{ get_url(path='main.css') }}">
   {% block head %}{% endblock head %}
   {% include "_head_extend.html" %}
+  {% if has_music or has_music_embed %}
+  <link rel="stylesheet" href="{{ get_url(path='css/music-player.css', cachebust=true) }}">
+  {% endif %}
 </head>
 
 <body class="{% block page %}{% endblock page%}{% if config.extra.force_theme == "dark" %} dark{% endif %}" data-features="{% if page.extra.features %}{{ page.extra.features | join(sep=',') }}{% endif %}">
@@ -40,6 +51,10 @@
   </script>
   {% endif %}
   <script src="{{ get_url(path='js/main.js') }}"></script>
+  {% if has_music %}{% include "_music_player.html" %}{% endif %}
+  {% if has_music or has_music_embed %}
+  <script defer src="{{ get_url(path='js/music-player.js', cachebust=true) }}"></script>
+  {% endif %}
 </body>
 
 </html>

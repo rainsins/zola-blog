@@ -1,0 +1,6 @@
+{# 状态徽标：{{ status(label="闭关中", note="暂别喧嚣，闭门读书") }} #}
+<div class="site-status" role="status">
+  <span class="site-status-dot" aria-hidden="true"></span>
+  <span class="site-status-label">{{ label | default(value="闭关中") }}</span>
+  {% if note %}<span class="site-status-note">{{ note }}</span>{% endif %}
+</div>

@@ -1,0 +1,14 @@
+{# 游戏库：读取 scripts/fetch_steam_library.py 从本机 Steam 库生成的数据 #}
+{% set data = load_data(path="data/steam-games.json") %}
+<div class="steam-library">
+  {% for g in data.games %}
+  <a class="sl-game" href="https://store.steampowered.com/app/{{ g.appid }}/" target="_blank" rel="noopener noreferrer">
+    <img class="sl-cover no-lightense" src="{{ get_url(path=g.image) }}" alt="{{ g.name }}" width="460" height="215" loading="lazy" decoding="async">
+    <div class="sl-info">
+      <div class="sl-name">{{ g.name }}</div>
+      <div class="sl-meta">{{ g.playtime_text }}</div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+<p class="gl-source">来自本机 Steam 库 · 共 {{ data.count }} 款 · 更新于 {{ data.updated_at }}</p>

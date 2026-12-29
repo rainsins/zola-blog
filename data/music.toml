@@ -1,0 +1,9 @@
+# 全站音乐播放器歌单。tracks 为空时页面不输出播放器。
+# src / cover 可写站内路径（文件放 static/music/）或完整 URL；外部存储需支持 Range 请求。
+
+tracks = [
+  # { title = "特别的人", artist = "方大同", src = "/music/te-bie-de-ren.webm", cover = "/music/te-bie-de-ren.webp" },
+  # { title = "是是非非一道题", artist = "比巴卜喂", src = "/music/shi-shi-fei-fei.webm" },
+  # { title = "Honey Honey", artist = "孙燕姿", src = "/music/honey-honey.webm", cover = "/music/honey-honey.webp" },
+  # { title = "麦恩莉", artist = "方大同", src = "/music/mai-en-li.webm", cover = "/music/mai-en-li.webp" },
+]

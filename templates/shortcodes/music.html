@@ -1,0 +1,47 @@
+{#
+  单曲：{{ music(src="/music/a.mp3", title="曲名", artist="歌手", cover="/music/a.webp") }}
+  歌单：{% music(title="歌单名") %}
+        曲名 | 歌手 | /music/a.mp3
+        曲名 | 歌手 | b.mp3 | 封面（可选）
+        {% end %}
+  不以 / 或协议开头的路径，按文章同目录资源处理。
+#}
+{% set base = "" %}
+{% if page is defined and page.colocated_path %}
+  {% set base = page.colocated_path %}
+{% elif section is defined and section.colocated_path %}
+  {% set base = section.colocated_path %}
+{% endif %}
+{% if body is defined %}
+  {% set lines = body | trim | split(pat="
+") %}
+{% elif src is defined %}
+  {% set name = title | default(value="未知曲目") | replace(from="|", to="｜") %}
+  {% set by = artist | default(value="") | replace(from="|", to="｜") %}
+  {% set art = cover | default(value="") %}
+  {% set lines = [name ~ "|" ~ by ~ "|" ~ src ~ "|" ~ art] %}
+{% else %}
+  {{ throw(message="music 短代码缺少 src，或缺少歌单正文") }}
+{% endif %}
+<section class="mp-root mp-embed" aria-label="{% if title is defined %}音乐：{{ title }}{% else %}音乐{% endif %}">
+  {% if body is defined and title is defined %}<div class="mp-caption">{{ title }}</div>{% endif %}
+  <div class="mp-panel">
+    {% include "_music_display.html" %}
+    <div class="mp-controls">{% include "_music_buttons.html" %}</div>
+    <ol class="mp-list">
+      {% for line in lines %}
+      {% if line | trim %}
+        {% set cols = line | split(pat="|") %}
+        {% if cols | length < 3 %}{{ throw(message="music 歌单每行应为「曲名 | 歌手 | 音频地址」，出错的行：" ~ line) }}{% endif %}
+        {% set file = cols.2 | trim %}
+        {% if not file %}{{ throw(message="music 缺少音频地址，出错的行：" ~ line) }}{% endif %}
+        {% if not file is starting_with("/") and not file is containing("://") %}{% set file = get_url(path=base ~ file) %}{% endif %}
+        {% set img = cols.3 | default(value="") | trim %}
+        {% if img and not img is starting_with("/") and not img is containing("://") %}{% set img = get_url(path=base ~ img) %}{% endif %}
+        <li data-title="{{ cols.0 | trim }}" data-artist="{{ cols.1 | trim }}" data-src="{{ file }}" data-cover="{{ img }}"></li>
+      {% endif %}
+      {% endfor %}
+    </ol>
+  </div>
+  <noscript>播放音乐需要启用 JavaScript。</noscript>
+</section>

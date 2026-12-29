@@ -1,0 +1,46 @@
+{#
+  图片：
+    {{ figure(src="/img/light.webp", alt="说明", caption="图注") }}
+    {{ figure(src="/img/light.webp", dark_src="/img/dark.webp", alt="说明", caption="图注") }}
+  dark_src 可选：黑夜模式下自动换成这张图；不填则白天黑夜都用 src。
+  不以 / 或协议开头的路径，按文章同目录资源处理。
+#}
+{% set base = "" %}
+{% if page is defined and page.colocated_path %}
+  {% set base = get_url(path=page.colocated_path) %}
+{% elif section is defined and section.colocated_path %}
+  {% set base = get_url(path=section.colocated_path) %}
+{% endif %}
+{% if src is starting_with("/") or src is starting_with("http://") or src is starting_with("https://") or src is starting_with("//") or src is starting_with("data:") %}
+  {% set image_src = src %}
+{% elif base %}
+  {% set image_src = base ~ src %}
+{% else %}
+  {% set image_src = src %}
+{% endif %}
+{% set has_dark = dark_src is defined and dark_src %}
+{% if has_dark %}
+  {% if dark_src is starting_with("/") or dark_src is starting_with("http://") or dark_src is starting_with("https://") or dark_src is starting_with("//") or dark_src is starting_with("data:") %}
+    {% set dark_image_src = dark_src %}
+  {% elif base %}
+    {% set dark_image_src = base ~ dark_src %}
+  {% else %}
+    {% set dark_image_src = dark_src %}
+  {% endif %}
+{% endif %}
+<figure{% if has_dark %} class="theme-pic"{% endif %}>
+    {% if has_dark %}
+    <img class="theme-light" src="{{ image_src }}"{% if alt %} alt="{{ alt }}"{% endif %}{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} loading="lazy" decoding="async">
+    <img class="theme-dark" src="{{ dark_image_src }}"{% if alt %} alt="{{ alt }}"{% endif %}{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} loading="lazy" decoding="async">
+    {% else %}
+    <img
+        src="{{ image_src }}"
+        {% if alt %} alt="{{ alt }}"{% endif %}
+        {% if height %} height="{{ height }}"{% endif %}
+        {% if width %} width="{{ width }}"{% endif %}
+    >
+    {% endif %}
+    {% if caption %}
+    <figcaption>{{ caption | trim | markdown | safe }}</figcaption>
+    {% endif %}
+</figure>
