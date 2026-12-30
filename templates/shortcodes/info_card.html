@@ -1,0 +1,50 @@
+{#
+  概况卡片：人物 / 图书 / 电影 / 概念等
+  {% info_card(kind="人物", title="卡尔·马克思", subtitle="Karl Marx · 1818–1883", img="/img/post/marx.webp", link="https://...") %}
+  这里是简介正文，支持 Markdown。
+  {% end %}
+  参数：
+    kind      眉题标签，如 人物 / 图书 / 电影（默认：简介）
+    title     名称（必填）
+    subtitle  次要信息，如作者、年份、生卒年（可选）
+    img       封面或头像（可选，支持 /img/...、完整 URL 或文章同目录文件）
+    alt       图片说明（可选，默认用 title）
+    link      名称跳转链接（可选）
+#}
+{% set card_kind = kind | default(value="简介") %}
+{% set card_title = title | default(value="") %}
+{% set image_src = "" %}
+{% if img is defined and img %}
+  {% set base = "" %}
+  {% if page is defined and page.colocated_path %}
+    {% set base = get_url(path=page.colocated_path) %}
+  {% elif section is defined and section.colocated_path %}
+    {% set base = get_url(path=section.colocated_path) %}
+  {% endif %}
+  {% if img is starting_with("/") or img is starting_with("http://") or img is starting_with("https://") or img is starting_with("//") or img is starting_with("data:") %}
+    {% set image_src = img %}
+  {% elif base %}
+    {% set image_src = base ~ img %}
+  {% else %}
+    {% set image_src = img %}
+  {% endif %}
+{% endif %}
+<div class="info-card" role="note" aria-label="{{ card_kind }}：{{ card_title }}">
+  {% if image_src %}
+  <img class="info-card-cover no-lightense" src="{{ image_src }}" alt="{{ alt | default(value=card_title) }}" loading="lazy" decoding="async">
+  {% endif %}
+  <div class="info-card-main">
+    <div class="info-card-eyebrow">
+      <span class="info-card-kind">{{ card_kind }}</span>
+      {% if subtitle is defined and subtitle %}<span class="info-card-sep" aria-hidden="true"></span><span class="info-card-sub">{{ subtitle }}</span>{% endif %}
+    </div>
+    {% if link is defined and link %}
+    <a class="info-card-title" href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ card_title }}</a>
+    {% else %}
+    <div class="info-card-title">{{ card_title }}</div>
+    {% endif %}
+    {% if body is defined and body | trim %}
+    <div class="info-card-text">{{ body | trim | markdown | safe }}</div>
+    {% endif %}
+  </div>
+</div>

@@ -1891,6 +1891,118 @@ template {
 
 /* add */
 
+/* 文章内的概况卡片：人物 / 图书 / 电影等，边注式排版 */
+.prose .info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 1.8em 0;
+    padding: 2px 0 2px 16px;
+    border-left: 2px solid var(--primary-pale-color);
+    background: transparent;
+}
+
+.prose .info-card .info-card-cover {
+    flex: none;
+    width: 64px;
+    height: auto;
+    max-height: 96px;
+    margin: 2px 0 0;
+    border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.info-card-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-card-eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px 8px;
+    margin-bottom: 3px;
+}
+
+.info-card-kind {
+    font-size: 0.66em;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.16em;
+    color: var(--primary-color);
+}
+
+.info-card-sep {
+    flex: none;
+    width: 18px;
+    height: 1px;
+    background: var(--text-decoration-color);
+    opacity: 0.55;
+}
+
+.info-card-sub {
+    font-size: 0.74em;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--text-pale-color);
+}
+
+.prose .info-card .info-card-title {
+    display: block;
+    width: fit-content;
+    margin: 0 0 4px;
+    font-size: 1.02em;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    color: var(--text-color);
+}
+
+.prose .info-card a.info-card-title {
+    border-bottom: none;
+    color: var(--text-color);
+    transition: color 0.15s;
+}
+
+.prose .info-card a.info-card-title:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.prose .info-card .info-card-text {
+    font-size: 0.84em;
+    line-height: 1.8;
+    color: var(--text-pale-color);
+}
+
+.prose .info-card .info-card-text p {
+    margin: 0;
+}
+
+.prose .info-card .info-card-text p + p {
+    margin-top: 0.55em;
+}
+
+@media (max-width: 480px) {
+    .prose .info-card {
+        gap: 12px;
+        padding-left: 12px;
+    }
+
+    .prose .info-card .info-card-cover {
+        width: 54px;
+        max-height: 82px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prose .info-card a.info-card-title {
+        transition: none;
+    }
+}
+
 /* 个人状态徽标：低调的胶囊，不抢正文 */
 .site-status {
     display: flex;
