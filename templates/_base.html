@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path='img/favicons/apple-touch-icon.png') }}">
   {% include "_custom_font.html" %}
   {% include "_custom_css.html" %}
-  <link rel="stylesheet" href="{{ get_url(path='main.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}">
   {% block head %}{% endblock head %}
   {% include "_head_extend.html" %}
   {% if has_music or has_music_embed %}
