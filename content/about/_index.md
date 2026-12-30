@@ -15,7 +15,7 @@ reaction = false
 toc = true
 +++
 
-{{ status(label="闭关中", note="暂别喧嚣，闭门读书") }}
+<!--{{ status(label="闭关中", note="暂别喧嚣，闭门读书") }}-->
 
 <div class="about-spring"><span>蛛丝网落花，</span><span>也要留春住。</span>
   <i class="about-spring-web" aria-hidden="true">
@@ -54,7 +54,7 @@ toc = true
 
 <!--{{ figure(src="/img/home.webp", alt="我的社会化的启蒙地", caption="我的社会化的初始地") }}-->
 
-恰逢千禧年，我在这里出生，在这里长大。目前在兰州一所不知名大学读计算机研究生。
+恰逢千禧年，我在这里出生，在这里长大。目前在兰州一所不知名大学读计算机研究生。面包体为 `INFP-T`。
 
 <!--同大多数农村娃一样，父亲为了生计出去打工，母亲在家操持一切，小六岁入了村学，这里可以算是现在的幼儿园了，每天和玩伴疯玩打闹，读书多半是赖学。
 
@@ -74,22 +74,7 @@ toc = true
 
  - 手活：写字<small>（总是练两个字就歇菜）</small>、魔方<small>（大多数项目都可以复原，也就仅仅是复原）</small>
 
- - 享受：美食、折腾Linux、收集<small>（在网盘里囤积永远也不会看得课程，硬盘里整理永远看不全的片和写真集）</small>、朋友线下聊天、任何可以进入心流的活动<small>（思考哲学、想题、冥想、散步等等）</small>
-
-## 游戏
-
-
-
-<div class="games-tabs" role="tablist" aria-label="游戏">
-  <button type="button" class="games-tab is-active" role="tab" id="games-tab-playing" aria-controls="games-panel-playing" aria-selected="true">正在玩</button>
-  <button type="button" class="games-tab" role="tab" id="games-tab-library" aria-controls="games-panel-library" aria-selected="false" tabindex="-1">游戏库</button>
-</div>
-<div class="games-panel" role="tabpanel" id="games-panel-playing" aria-labelledby="games-tab-playing">
-{{ steam_game(file="dead-cells.json") }}
-</div>
-<div class="games-panel" role="tabpanel" id="games-panel-library" aria-labelledby="games-tab-library" hidden>
-{{ game_library() }}
-</div>
+ - 享受：美食、折腾Linux、收集<small>（在网盘里囤积永远也不会看得课程，硬盘里整理永远看不全的片和写真集）</small>、朋友线下聊天、任何可以进入心流的活动<small>（思考哲学、想题、冥想、散步、欣赏艺术等等）</small>
 
 ## 技术
 

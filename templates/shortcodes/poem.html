@@ -1,0 +1,19 @@
+{#
+  古风诗笺：
+  {% poem(cite="岑参《题平阳郡汾桥边柳树》") %}
+  此地曾居住，今来宛似归。
+  可怜汾上柳，相见也依依。
+  {% end %}
+  每行一句，空行分段；cite 为可选出处。
+#}
+<figure class="poem-card"{% if cite is defined and cite %} aria-label="诗：{{ cite }}"{% endif %}>
+  <div class="poem-body">
+    {% for line in body | trim | split(pat="\n") %}
+      {% set clean = line | trim %}
+      {% if clean %}<div class="poem-line">{{ clean }}</div>{% else %}<div class="poem-gap" aria-hidden="true"></div>{% endif %}
+    {% endfor %}
+  </div>
+  {% if cite is defined and cite %}
+  <figcaption class="poem-cite">—— {{ cite }}</figcaption>
+  {% endif %}
+</figure>
