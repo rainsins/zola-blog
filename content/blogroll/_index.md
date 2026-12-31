@@ -16,6 +16,8 @@ comment = true
 
 ## Blogroll
 
+> 如果不想在这里出现，私我删除。
+
 {{ collection(file="blogroll.toml") }}
 
 ## Blog Collections
@@ -24,7 +26,7 @@ comment = true
 
 ## Note
 
-没有申请通道。如果想聊，欢迎来信。
+如果想聊，欢迎来信。
 
 {% detail(title="My information") %} 
 ```json

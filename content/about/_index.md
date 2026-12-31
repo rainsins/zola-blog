@@ -54,7 +54,7 @@ toc = true
 
 <!--{{ figure(src="/img/home.webp", alt="我的社会化的启蒙地", caption="我的社会化的初始地") }}-->
 
-恰逢千禧年，我在这里出生，在这里长大。目前在兰州一所不知名大学读计算机研究生。面包体为 `INFP-T`。
+恰逢千禧年，我在这里出生，在这里长大。本科学习的是化学相关，目前在兰州一所不知名大学读计算机研究生。面包体为 `ISFP`。26年开始写东西，脑袋空空，半天挤不出一个字，现在要开始还语文没好好学的债了，悲催。
 
 <!--同大多数农村娃一样，父亲为了生计出去打工，母亲在家操持一切，小六岁入了村学，这里可以算是现在的幼儿园了，每天和玩伴疯玩打闹，读书多半是赖学。
 
@@ -77,6 +77,8 @@ toc = true
  - 享受：美食、折腾Linux、收集<small>（在网盘里囤积永远也不会看得课程，硬盘里整理永远看不全的片和写真集）</small>、朋友线下聊天、任何可以进入心流的活动<small>（思考哲学、想题、冥想、散步、欣赏艺术等等）</small>
 
 ## 技术
+
+> vibe coding
 
 {{ collection(file="skills.toml") }}
 
@@ -102,19 +104,19 @@ toc = true
 
 ## 部署
 
- - 域名：rainsin.cn 阿里云 <- Godaddy
+博客生成器早先用的 Jekyll ，这玩意太慢了，后面换成 [Zola](https://www.getzola.org/)，Rust 开发的速度有保障。主题随便找了一个简洁一点的就用起来了。
 
- - 空间：[野草云](https://www.yecaoyun.com) 香港 VPS，Debian 13，免备案
+域名最早在狗爹上买的，不过支付不太方便，索性转到阿里云了，解析用 Cloudflare。
 
- - 用什么写：[Zed](https://zed.dev/) · Garuda Linux
+空间从 Github Page 换到 Cloudflare Page ，速度都不太美丽，现在用的野草云的香港服务器，速度尚可。
 
- - 构建：Zola · GitHub Actions
+Mac 和 Windows 都用了一段时间，都给我用吐了，换换口味。装了一个Arch系的系统 Garuda Linux ，在里面整了一个 Wayland 桌面环境 Dank Linux，自己捣鼓捣鼓 pacman 的源，换上 CachyOS 的内核，用起来美滋滋。
 
- - 部署：rsync over SSH，Let's Encrypt 签发证书
+编辑器我用的 [Zed](https://zed.dev/)，这个编辑器对 AI agent 支持好一点，最主要是 VS Code 的界面我也是疲了。
 
- - 主题： [Serene](https://github.com/isunjn/serene)
+主题是[Serene](https://github.com/isunjn/serene)，我换了评论系统，把原生的 Giscus 换成 Ecoku。
 
-## 使用的服务
+<!--## 使用的服务
 
 {% detail(title="本站直接或间接受益于以下服务，向他们致以真挚的感激！") %} 
  - [Zola](https://www.getzola.org/)：Rust 写的静态站点生成器，构建一次两百毫秒
@@ -129,7 +131,7 @@ toc = true
  - [Docker](https://www.docker.com/)：跑家里那几样自建服务
  - [Cpolar](https://www.cpolar.com/)：内网穿透，把家里那台机器上的服务暴露到公网
  - [中文网字计划](https://chinese-font.netlify.app/)：京華老宋体的免费字体 CDN
-{% end %} 
+{% end %} -->
 
 ## 联系
 
