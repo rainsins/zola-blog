@@ -3,16 +3,52 @@
   "appid": 588650,
   "store_url": "https://store.steampowered.com/app/588650/",
   "profile_url": "https://steamcommunity.com/profiles/76561198976830903/stats/588650/",
-  "playtime_minutes": 3121,
-  "playtime_hours": 52.0,
-  "playtime_text": "52.0",
-  "last_played_date": "2026-12-28",
-  "updated_at": "2026年12月28日",
-  "unlocked": 35,
+  "playtime_minutes": 3812,
+  "playtime_hours": 63.5,
+  "playtime_text": "63.5",
+  "last_played_date": "2027-01-02",
+  "updated_at": "2027年1月2日",
+  "unlocked": 38,
   "total": 121,
-  "percent": 28.9,
-  "percent_text": "28.9%",
+  "percent": 31.4,
+  "percent_text": "31.4%",
   "recent": [
+    {
+      "api_name": "FEAT_KILLWITH_ELEVATOR",
+      "name": "天降正义",
+      "description": "用电梯压死一名敌人。",
+      "hidden": false,
+      "unlocked": true,
+      "unlock_time": 1798876143,
+      "unlock_date": "2027-01-02",
+      "global_percent": 27.8,
+      "percent_text": "27.8%",
+      "icon": "game/dead-cells/icons/feat_killwith_elevator.jpg"
+    },
+    {
+      "api_name": "BIOME_REACHED_BANK",
+      "name": "银行永远是赢家",
+      "description": "第一次到达银行",
+      "hidden": false,
+      "unlocked": true,
+      "unlock_time": 1798875166,
+      "unlock_date": "2027-01-02",
+      "global_percent": 33.8,
+      "percent_text": "33.8%",
+      "icon": "game/dead-cells/icons/biome_reached_bank.jpg"
+    },
+    {
+      "api_name": "FIGHT_BEAT_100_ELITES",
+      "name": "没什么好怕的！",
+      "description": "杀死100名精英怪物。了不起！",
+      "hidden": false,
+      "unlocked": true,
+      "unlock_time": 1798875165,
+      "unlock_date": "2027-01-02",
+      "global_percent": 25.7,
+      "percent_text": "25.7%",
+      "icon": "game/dead-cells/icons/fight_beat_100_elites.jpg"
+    },
     {
       "api_name": "FEAT_DIVE_SPIKES",
       "name": "这也是难免的……",
@@ -36,42 +72,6 @@
       "global_percent": 38.5,
       "percent_text": "38.5%",
       "icon": "game/dead-cells/icons/biome_reached_ancienttemple.jpg"
-    },
-    {
-      "api_name": "FIGHT_BEAT_DOOKU_BEAST",
-      "name": "百年后再见",
-      "description": "你在恶魔城的最后一战中获得了胜利！",
-      "hidden": true,
-      "unlocked": true,
-      "unlock_time": 1798276680,
-      "unlock_date": "2026-12-26",
-      "global_percent": 6.1,
-      "percent_text": "6.1%",
-      "icon": "game/dead-cells/icons/fight_beat_dooku_beast.jpg"
-    },
-    {
-      "api_name": "FIGHT_BEAT_DOOKU",
-      "name": "你不属于这个世界！",
-      "description": "你打败了德古拉！",
-      "hidden": false,
-      "unlocked": true,
-      "unlock_time": 1798276039,
-      "unlock_date": "2026-12-26",
-      "global_percent": 7.9,
-      "percent_text": "7.9%",
-      "icon": "game/dead-cells/icons/fight_beat_dooku.jpg"
-    },
-    {
-      "api_name": "BIOME_REACHED_DOOKU",
-      "name": "人为何物？",
-      "description": "第一次到达城主的据点。",
-      "hidden": false,
-      "unlocked": true,
-      "unlock_time": 1798275900,
-      "unlock_date": "2026-12-26",
-      "global_percent": 9.4,
-      "percent_text": "9.4%",
-      "icon": "game/dead-cells/icons/biome_reached_dooku.jpg"
     }
   ],
   "rarest_unlocked": {
@@ -87,6 +87,42 @@
     "icon": "game/dead-cells/icons/fight_beat_dooku_beast.jpg"
   },
   "achievements": [
+    {
+      "api_name": "FEAT_KILLWITH_ELEVATOR",
+      "name": "天降正义",
+      "description": "用电梯压死一名敌人。",
+      "hidden": false,
+      "unlocked": true,
+      "unlock_time": 1798876143,
+      "unlock_date": "2027-01-02",
+      "global_percent": 27.8,
+      "percent_text": "27.8%",
+      "icon": "game/dead-cells/icons/feat_killwith_elevator.jpg"
+    },
+    {
+      "api_name": "BIOME_REACHED_BANK",
+      "name": "银行永远是赢家",
+      "description": "第一次到达银行",
+      "hidden": false,
+      "unlocked": true,
+      "unlock_time": 1798875166,
+      "unlock_date": "2027-01-02",
+      "global_percent": 33.8,
+      "percent_text": "33.8%",
+      "icon": "game/dead-cells/icons/biome_reached_bank.jpg"
+    },
+    {
+      "api_name": "FIGHT_BEAT_100_ELITES",
+      "name": "没什么好怕的！",
+      "description": "杀死100名精英怪物。了不起！",
+      "hidden": false,
+      "unlocked": true,
+      "unlock_time": 1798875165,
+      "unlock_date": "2027-01-02",
+      "global_percent": 25.7,
+      "percent_text": "25.7%",
+      "icon": "game/dead-cells/icons/fight_beat_100_elites.jpg"
+    },
     {
       "api_name": "FEAT_DIVE_SPIKES",
       "name": "这也是难免的……",
@@ -167,8 +203,8 @@
       "unlocked": true,
       "unlock_time": 1798273902,
       "unlock_date": "2026-12-26",
-      "global_percent": 55.7,
-      "percent_text": "55.7%",
+      "global_percent": 55.6,
+      "percent_text": "55.6%",
       "icon": "game/dead-cells/icons/fight_beat_berserk.jpg"
     },
     {
@@ -227,8 +263,8 @@
       "unlocked": true,
       "unlock_time": 1798271673,
       "unlock_date": "2026-12-26",
-      "global_percent": 18.3,
-      "percent_text": "18.3%",
+      "global_percent": 18.4,
+      "percent_text": "18.4%",
       "icon": "game/dead-cells/icons/feat_two_pets.jpg"
     },
     {
@@ -359,8 +395,8 @@
       "unlocked": true,
       "unlock_time": 1612189620,
       "unlock_date": "2021-02-01",
-      "global_percent": 77.3,
-      "percent_text": "77.3%",
+      "global_percent": 77.2,
+      "percent_text": "77.2%",
       "icon": "game/dead-cells/icons/explo_first_secretzone.jpg"
     },
     {
@@ -419,8 +455,8 @@
       "unlocked": true,
       "unlock_time": 1612189125,
       "unlock_date": "2021-02-01",
-      "global_percent": 72.2,
-      "percent_text": "72.2%",
+      "global_percent": 72.1,
+      "percent_text": "72.1%",
       "icon": "game/dead-cells/icons/fight_beat_behemoth.jpg"
     },
     {
@@ -443,8 +479,8 @@
       "unlocked": true,
       "unlock_time": 1612188816,
       "unlock_date": "2021-02-01",
-      "global_percent": 64.3,
-      "percent_text": "64.3%",
+      "global_percent": 64.2,
+      "percent_text": "64.2%",
       "icon": "game/dead-cells/icons/explo_getrune_teleport.jpg"
     },
     {
@@ -455,8 +491,8 @@
       "unlocked": true,
       "unlock_time": 1611662434,
       "unlock_date": "2021-01-26",
-      "global_percent": 44.1,
-      "percent_text": "44.1%",
+      "global_percent": 44.0,
+      "percent_text": "44.0%",
       "icon": "game/dead-cells/icons/feat_killyourself_nope.jpg"
     },
     {
@@ -532,18 +568,6 @@
       "icon": "game/dead-cells/icons/feat_wreckingball_strike.jpg"
     },
     {
-      "api_name": "FIGHT_BEAT_QUEEN_FALL",
-      "name": "王后万岁",
-      "description": "将王后推入虚空来打败她",
-      "hidden": false,
-      "unlocked": false,
-      "unlock_time": null,
-      "unlock_date": null,
-      "global_percent": 1.2,
-      "percent_text": "1.2%",
-      "icon": "game/dead-cells/icons/fight_beat_queen_fall.jpg"
-    },
-    {
       "api_name": "FIGHT_BEAT_QUEEN_CARDS",
       "name": "阖家圆满",
       "description": "使用致命牌组打败王后",
@@ -554,6 +578,18 @@
       "global_percent": 1.2,
       "percent_text": "1.2%",
       "icon": "game/dead-cells/icons/fight_beat_queen_cards.jpg"
+    },
+    {
+      "api_name": "FIGHT_BEAT_QUEEN_FALL",
+      "name": "王后万岁",
+      "description": "将王后推入虚空来打败她",
+      "hidden": false,
+      "unlocked": false,
+      "unlock_time": null,
+      "unlock_date": null,
+      "global_percent": 1.3,
+      "percent_text": "1.3%",
+      "icon": "game/dead-cells/icons/fight_beat_queen_fall.jpg"
     },
     {
       "api_name": "FEAT_AXE_KILL_WWOLF",
@@ -647,8 +683,8 @@
       "unlocked": false,
       "unlock_time": null,
       "unlock_date": null,
-      "global_percent": 1.9,
-      "percent_text": "1.9%",
+      "global_percent": 2.0,
+      "percent_text": "2.0%",
       "icon": "game/dead-cells/icons/feat_debt.jpg"
     },
     {
@@ -839,8 +875,8 @@
       "unlocked": false,
       "unlock_time": null,
       "unlock_date": null,
-      "global_percent": 5.8,
-      "percent_text": "5.8%",
+      "global_percent": 5.9,
+      "percent_text": "5.9%",
       "icon": "game/dead-cells/icons/fight_beat_collector.jpg"
     },
     {
@@ -1019,8 +1055,8 @@
       "unlocked": false,
       "unlock_time": null,
       "unlock_date": null,
-      "global_percent": 10.7,
-      "percent_text": "10.7%",
+      "global_percent": 10.8,
+      "percent_text": "10.8%",
       "icon": "game/dead-cells/icons/feat_endgame_bossrune_3.jpg"
     },
     {
@@ -1132,18 +1168,6 @@
       "icon": "game/dead-cells/icons/biome_reached_cliff.jpg"
     },
     {
-      "api_name": "FEAT_ENDGAME_BOSSRUNE_2",
-      "name": "无畏无惧",
-      "description": "在激活两个Boss起源细胞的难度下通关。",
-      "hidden": true,
-      "unlocked": false,
-      "unlock_time": null,
-      "unlock_date": null,
-      "global_percent": 13.9,
-      "percent_text": "13.9%",
-      "icon": "game/dead-cells/icons/feat_endgame_bossrune_2.jpg"
-    },
-    {
       "api_name": "FIGHT_BEAT_MIMIC",
       "name": "花样百出",
       "description": "杀死售货机拟态魔。",
@@ -1154,6 +1178,18 @@
       "global_percent": 13.9,
       "percent_text": "13.9%",
       "icon": "game/dead-cells/icons/fight_beat_mimic.jpg"
+    },
+    {
+      "api_name": "FEAT_ENDGAME_BOSSRUNE_2",
+      "name": "无畏无惧",
+      "description": "在激活两个Boss起源细胞的难度下通关。",
+      "hidden": true,
+      "unlocked": false,
+      "unlock_time": null,
+      "unlock_date": null,
+      "global_percent": 14.0,
+      "percent_text": "14.0%",
+      "icon": "game/dead-cells/icons/feat_endgame_bossrune_2.jpg"
     },
     {
       "api_name": "FIGHT_BEAT_GIANT",
@@ -1235,8 +1271,8 @@
       "unlocked": false,
       "unlock_time": null,
       "unlock_date": null,
-      "global_percent": 16.3,
-      "percent_text": "16.3%",
+      "global_percent": 16.4,
+      "percent_text": "16.4%",
       "icon": "game/dead-cells/icons/biome_reached_shipwreck.jpg"
     },
     {
@@ -1319,8 +1355,8 @@
       "unlocked": false,
       "unlock_time": null,
       "unlock_date": null,
-      "global_percent": 23.4,
-      "percent_text": "23.4%",
+      "global_percent": 23.5,
+      "percent_text": "23.5%",
       "icon": "game/dead-cells/icons/biome_reached_pgarden.jpg"
     },
     {
@@ -1331,21 +1367,9 @@
       "unlocked": false,
       "unlock_time": null,
       "unlock_date": null,
-      "global_percent": 24.8,
-      "percent_text": "24.8%",
+      "global_percent": 24.9,
+      "percent_text": "24.9%",
       "icon": "game/dead-cells/icons/feat_pendulo_trap_kill.jpg"
-    },
-    {
-      "api_name": "FIGHT_BEAT_100_ELITES",
-      "name": "没什么好怕的！",
-      "description": "杀死100名精英怪物。了不起！",
-      "hidden": false,
-      "unlocked": false,
-      "unlock_time": null,
-      "unlock_date": null,
-      "global_percent": 25.7,
-      "percent_text": "25.7%",
-      "icon": "game/dead-cells/icons/fight_beat_100_elites.jpg"
     },
     {
       "api_name": "BIOME_REACHED_PRISONCORRUPT",
@@ -1372,18 +1396,6 @@
       "icon": "game/dead-cells/icons/biome_reached_distillery.jpg"
     },
     {
-      "api_name": "FEAT_KILLWITH_ELEVATOR",
-      "name": "天降正义",
-      "description": "用电梯压死一名敌人。",
-      "hidden": false,
-      "unlocked": false,
-      "unlock_time": null,
-      "unlock_date": null,
-      "global_percent": 27.8,
-      "percent_text": "27.8%",
-      "icon": "game/dead-cells/icons/feat_killwith_elevator.jpg"
-    },
-    {
       "api_name": "BIOME_REACHED_CEMETERY",
       "name": "风水宝地",
       "description": "初次到达墓地。",
@@ -1403,21 +1415,9 @@
       "unlocked": false,
       "unlock_time": null,
       "unlock_date": null,
-      "global_percent": 33.2,
-      "percent_text": "33.2%",
+      "global_percent": 33.3,
+      "percent_text": "33.3%",
       "icon": "game/dead-cells/icons/biome_reached_tumulus.jpg"
-    },
-    {
-      "api_name": "BIOME_REACHED_BANK",
-      "name": "银行永远是赢家",
-      "description": "第一次到达银行",
-      "hidden": false,
-      "unlocked": false,
-      "unlock_time": null,
-      "unlock_date": null,
-      "global_percent": 33.8,
-      "percent_text": "33.8%",
-      "icon": "game/dead-cells/icons/biome_reached_bank.jpg"
     },
     {
       "api_name": "BIOME_REACHED_PRISONDEPTH",
@@ -1499,8 +1499,8 @@
       "unlocked": false,
       "unlock_time": null,
       "unlock_date": null,
-      "global_percent": 47.9,
-      "percent_text": "47.9%",
+      "global_percent": 47.8,
+      "percent_text": "47.8%",
       "icon": "game/dead-cells/icons/biome_reached_throne.jpg"
     },
     {
